@@ -8,7 +8,8 @@ if [ ! -d ".venv" ]; then
 fi
 
 # Activate virtual environment
-source .venv/bin/activate
+export VIRTUAL_ENV="$PWD/.venv"
+export PATH="$VIRTUAL_ENV/bin:$PATH"
 
 # Upgrade pip
 echo "Upgrading pip..."
@@ -21,5 +22,8 @@ pip install -r requirements.txt
 # Install test dependencies
 echo "Installing test dependencies..."
 pip install -r requirements-test.txt
+
+# Install developer tools
+bash scripts/setup-tools.sh
 
 echo "✓ Dev container setup complete!"

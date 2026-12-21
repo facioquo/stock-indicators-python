@@ -125,7 +125,7 @@ jobs:
 
           # Create temporary project directory
           TEMP_DIR=$(mktemp -d)
-          pushd $TEMP_DIR
+          pushd "$TEMP_DIR"
 
           # Create project file
           cat > LocaleSetup.csproj << 'EOF'
@@ -163,7 +163,7 @@ jobs:
 
           # Cleanup
           popd
-          rm -rf $TEMP_DIR
+          rm -rf "$TEMP_DIR"
 
       - name: Install dependencies
         run: |

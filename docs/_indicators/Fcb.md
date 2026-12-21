@@ -5,16 +5,15 @@ type: price-channel
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_fcb**(*quotes, window_span=2*)</span>
+> **get_fcb**(*quotes, window_span=2*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `window_span` | int | Fractal evaluation window span width (`S`).  Must be at least 2.  Default is 2.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `window_span` | int | Fractal evaluation window span width (`S`).  Must be at least 2.  Default is 2. |
 
 The total evaluation window size is `2×S+1`, representing `±S` from the evaluation date.  See [Williams Fractal](../Fractal#content) for more information about Fractals and `window_span`.
 
@@ -38,11 +37,11 @@ FCBResults[FCBResult]
 
 ### FCBResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `upper_band` | Decimal, Optional | FCB upper band
-| `lower_band` | Decimal, Optional | FCB lower band
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `upper_band` | Decimal, Optional | FCB upper band |
+| `lower_band` | Decimal, Optional | FCB lower band |
 
 ### Utilities
 

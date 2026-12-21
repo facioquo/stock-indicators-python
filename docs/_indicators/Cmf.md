@@ -5,16 +5,15 @@ type: volume-based
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_cmf**(*quotes, lookback_periods=20*)</span>
+> **get_cmf**(*quotes, lookback_periods=20*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 20* | Number of periods (`N`) in the moving average.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, *default 20* | Number of periods (`N`) in the moving average.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -36,12 +35,12 @@ CMFResults[CMFResult]
 
 ### CmfResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `money_flow_multiplier` | float, Optional | Money Flow Multiplier
-| `money_flow_volume` | float, Optional | Money Flow Volume
-| `cmf` | float, Optional | Chaikin Money Flow = SMA of MFV
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `money_flow_multiplier` | float, Optional | Money Flow Multiplier |
+| `money_flow_volume` | float, Optional | Money Flow Volume |
+| `cmf` | float, Optional | Chaikin Money Flow = SMA of MFV |
 
 >&#128681; **Warning**: absolute values in MFV and CMF are somewhat meaningless.  Use with caution.
 

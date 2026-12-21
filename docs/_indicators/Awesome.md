@@ -6,17 +6,16 @@ type: oscillator
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_awesome**(*quotes, fast_periods=5, slow_periods=34*)</span>
+> **get_awesome**(*quotes, fast_periods=5, slow_periods=34*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `fast_periods` | int, *default 5* | Number of periods (`F`) for the faster moving average.  Must be greater than 0.
-| `slow_periods` | int, *default 34* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `fast_periods` | int, *default 5* | Number of periods (`F`) for the faster moving average.  Must be greater than 0. |
+| `slow_periods` | int, *default 34* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`. |
 
 ### Historical quotes requirements
 
@@ -38,11 +37,11 @@ AwesomeResults[AwesomeResult]
 
 ### AwesomeResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `oscillator` | float, Optional | Awesome Oscillator
-| `normalized` | float, Optional | `100 × oscillator ÷ (median price)`
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `oscillator` | float, Optional | Awesome Oscillator |
+| `normalized` | float, Optional | `100 × oscillator ÷ (median price)` |
 
 ### Utilities
 

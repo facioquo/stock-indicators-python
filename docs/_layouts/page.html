@@ -2,5 +2,8 @@
 layout: base
 ---
 
+{% capture title_heading %}# {{ page.title }}{% endcapture %}
+{{ title_heading | markdownify }}
+
 {{ content }}
 {% include footer.html %}

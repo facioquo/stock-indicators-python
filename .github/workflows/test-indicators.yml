@@ -61,7 +61,7 @@ jobs:
           echo "Checking for debug logging settings in package files..."
           # Use find and grep consistently across platforms
           debug_files=$(find stock_indicators -type f -name "*.py" -exec grep -l '\bdebug[[:space:]]*=[[:space:]]*True\b' {} \;)
-          if [ ! -z "$debug_files" ]; then
+          if [ -n "$debug_files" ]; then
             echo "ERROR: Debug logging is still enabled in the following files:"
             echo "$debug_files"
             echo "Please set debug=False in configure_logging() calls before merging."

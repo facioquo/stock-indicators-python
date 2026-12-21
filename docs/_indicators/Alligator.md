@@ -5,21 +5,20 @@ type: price-trend
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_alligator**(*quotes, jaw_periods==13, jaw_offset=8, teeth_periods=8, teeth_offset=5, lips_periods=5, lips_offset=3*)</span>
+> **get_alligator**(*quotes, jaw_periods==13, jaw_offset=8, teeth_periods=8, teeth_offset=5, lips_periods=5, lips_offset=3*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- | -- | --
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `jaw_periods` | int, *default 13* | Number of periods (`JP`) for the Jaw moving average.  Must be greater than `teeth_periods`.
-| `jaw_offset` | int, *default 8* | Number of periods (`JO`) for the Jaw offset.  Must be greater than 0.
-| `teeth_periods` | int, *default 8* | Number of periods (`TP`) for the Teeth moving average.  Must be greater than `lips_periods`.
-| `teeth_offset` | int, *default 5* | Number of periods (`TO`) for the Teeth offset.  Must be greater than 0.
-| `lips_periods` | int, *default 5* | Number of periods (`LP`) for the Lips moving average.  Must be greater than 0.
-| `lips_offset` | int, *default 3* | Number of periods (`LO`) for the Lips offset.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `jaw_periods` | int, *default 13* | Number of periods (`JP`) for the Jaw moving average.  Must be greater than `teeth_periods`. |
+| `jaw_offset` | int, *default 8* | Number of periods (`JO`) for the Jaw offset.  Must be greater than 0. |
+| `teeth_periods` | int, *default 8* | Number of periods (`TP`) for the Teeth moving average.  Must be greater than `lips_periods`. |
+| `teeth_offset` | int, *default 5* | Number of periods (`TO`) for the Teeth offset.  Must be greater than 0. |
+| `lips_periods` | int, *default 5* | Number of periods (`LP`) for the Lips moving average.  Must be greater than 0. |
+| `lips_offset` | int, *default 3* | Number of periods (`LO`) for the Lips offset.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -43,12 +42,12 @@ AlligatorResults[AlligatorResult]
 
 ### AlligatorResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `jaw` | float, Optional | Alligator's Jaw
-| `teeth` | float, Optional | Alligator's Teeth
-| `lips` | float, Optional | Alligator's Lips
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `jaw` | float, Optional | Alligator's Jaw |
+| `teeth` | float, Optional | Alligator's Teeth |
+| `lips` | float, Optional | Alligator's Lips |
 
 ### Utilities
 

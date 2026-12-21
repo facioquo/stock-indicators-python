@@ -5,18 +5,17 @@ type: price-characteristic
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_tsi**(*quotes, lookback_periods=25,smooth_periods=13, signal_periods=7*)</span>
+> **get_tsi**(*quotes, lookback_periods=25,smooth_periods=13, signal_periods=7*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 25* | Number of periods (`N`) for the first EMA.  Must be greater than 0.
-| `smooth_periods` | int, *default 13* | Number of periods (`M`) for the second smoothing.  Must be greater than 0.
-| `signal_periods` | int, *default 7* | Number of periods (`S`) in the TSI moving average.  Must be greater than or equal to 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, *default 25* | Number of periods (`N`) for the first EMA.  Must be greater than 0. |
+| `smooth_periods` | int, *default 13* | Number of periods (`M`) for the second smoothing.  Must be greater than 0. |
+| `signal_periods` | int, *default 7* | Number of periods (`S`) in the TSI moving average.  Must be greater than or equal to 0. |
 
 ### Historical quotes requirements
 
@@ -41,11 +40,11 @@ TSIResults[TSIResult]
 
 ### TSIResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `tsi` | float, Optional | True Strength Index
-| `signal` | float, Optional | Signal line (EMA of TSI)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `tsi` | float, Optional | True Strength Index |
+| `signal` | float, Optional | Signal line (EMA of TSI) |
 
 ### Utilities
 

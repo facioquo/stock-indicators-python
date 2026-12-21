@@ -5,17 +5,16 @@ type: price-transform
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_renko**(*quotes, brick_size, end_type=EndType.CLOSE*)</span>
+> **get_renko**(*quotes, brick_size, end_type=EndType.CLOSE*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `brick_size` | float | Brick size.  Must be greater than 0.
-| `end_type` | EndType, *default EndType.CLOSE* | See [EndType options](#endtype-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `brick_size` | float | Brick size.  Must be greater than 0. |
+| `end_type` | EndType, *default EndType.CLOSE* | See [EndType options](#endtype-options) below. |
 
 ### Historical quotes requirements
 
@@ -29,10 +28,10 @@ You must have at least two periods of `quotes` to cover the warmup periods; howe
 from stock_indicators.indicators.common.enums import EndType
 ```
 
-| type | description
-|-- |--
-| `CLOSE` | Brick change threshold measured from `close` price (default)
-| `HIGH_LOW` | Brick change threshold measured from `high` and `low` price
+| type | description |
+| -- | -- |
+| `CLOSE` | Brick change threshold measured from `close` price (default) |
+| `HIGH_LOW` | Brick change threshold measured from `high` and `low` price |
 
 ## Return
 
@@ -50,15 +49,15 @@ RenkoResults[RenkoResult]
 
 Each result record represents one Renko brick.
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Formation date of brick(s)
-| `open` | Decimal | Brick open price
-| `high` | Decimal | Highest high during elapsed quotes periods
-| `low` | Decimal | Lowest low during elapsed quotes periods
-| `close` | Decimal | Brick close price
-| `volume` | Decimal | Sum of Volume over elapsed quotes periods
-| `is_up` | bool | Direction of brick (true=up,false=down)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Formation date of brick(s) |
+| `open` | Decimal | Brick open price |
+| `high` | Decimal | Highest high during elapsed quotes periods |
+| `low` | Decimal | Lowest low during elapsed quotes periods |
+| `close` | Decimal | Brick close price |
+| `volume` | Decimal | Sum of Volume over elapsed quotes periods |
+| `is_up` | bool | Direction of brick (true=up,false=down) |
 
 >&#128681; **Warning**: When multiple bricks are drawn from a single `quote` period, the extra information about `High` and `Low` wicks and `Volume` is potentially confusing to interpret.  `High` and `Low` wicks will be the same across the multiple bricks; and `Volume` is portioning evenly across the number of bricks.  For example, if within one `quote` period 3 bricks are drawn, the `Volume` for each brick will be `(sum of quotes Volume since last brick) / 3`.
 
@@ -84,14 +83,15 @@ results = indicators.get_renko(quotes, 2.5, EndType.CLOSE)
 
 ## ATR Variant
 
-><span class="indicator-syntax">**get_renko_atr**(*quotes, atr_periods, end_type=EndType.CLOSE*)</span>
+> **get_renko_atr**(*quotes, atr_periods, end_type=EndType.CLOSE*)
+{: .indicator-syntax}
 
 ### Parameters for ATR
 
-| name | type | notes
-| -- |-- |--
-| `atr_periods` | int | Number of lookback periods (`A`) for ATR evaluation.  Must be greater than 0.
-| `end_type` | EndType, *default EndType.CLOSE* | See [EndType options](#endtype-options).
+| name | type | notes |
+| -- | -- | -- |
+| `atr_periods` | int | Number of lookback periods (`A`) for ATR evaluation.  Must be greater than 0. |
+| `end_type` | EndType, *default EndType.CLOSE* | See [EndType options](#endtype-options). |
 
 #### Historical quotes requirements for ATR
 

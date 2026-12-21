@@ -6,18 +6,7 @@ permalink: /
 layout: base
 lazy-images: true
 ---
-<!-- markdownlint-disable MD033 -->
-
-<p style="text-align:center;">
-<a href="https://pypi.org/project/stock-indicators" aria-label="Get the PyPI package." class="not-mobile">
-  <img src="https://img.shields.io/pypi/v/stock-indicators?color=blue&label=PyPI&cacheSeconds=259200" alt="PyPI version badge" />
-</a>
-<a href="https://pypistats.org/packages/stock-indicators" aria-label="See PyPi download stats." class="not-mobile">
-  <img src="https://img.shields.io/pypi/dm/stock-indicators?style=flat&logo=Python&logoColor=white&label=Downloads&color=indigo&link=https%3A%2F%2Fpypistats.org%2Fpackages%2Fstock-indicators" alt="PyPI downloads badge" />
-</a>
-</p>
-
-<h1 style="display:none;">{{ page.title }}</h1>
+{% include home-header.html %}
 
 **Stock Indicators for Python** is a library that produces financial market technical indicators.  Send in historical price quotes and get back desired indicators such as moving averages, Relative Strength Index, Stochastic Oscillator, Parabolic SAR, etc.  Nothing more.
 
@@ -77,12 +66,6 @@ This PyPI package is an open-source project.  If you want to report bugs or cont
 
 Special thanks to all of our community code contributors!
 
-<ul class="list-style-none">
-{% for contributor in site.github.contributors %}
-  <li class="d-inline-block">
-     <a href="{{ contributor.html_url }}" width="75" height="75"><img data-src="{{ contributor.avatar_url }}&s=75" width="75" height="75" class="circle lazyload" alt="{{ contributor.login }} avatar" /></a>
-  </li>
-{% endfor %}
-</ul>
+{% include contributors.html %}
 
 &#187; see our [full list of indicators and overlays]({{site.baseurl}}/indicators/#content)

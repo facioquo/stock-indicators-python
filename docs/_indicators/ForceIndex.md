@@ -5,16 +5,15 @@ type: volume-based
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_force_index**(*quotes, lookback_periods*)</span>
+> **get_force_index**(*quotes, lookback_periods*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Lookback window (`N`) for the EMA of Force Index.  Must be greater than 0 and is commonly 2 or 13 (shorter/longer view).
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int | Lookback window (`N`) for the EMA of Force Index.  Must be greater than 0 and is commonly 2 or 13 (shorter/longer view). |
 
 ### Historical quotes requirements
 
@@ -38,10 +37,10 @@ ForceIndexResults[ForceIndexResult]
 
 ### ForceIndexResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `force_index` | float, Optional | Force Index
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `force_index` | float, Optional | Force Index |
 
 ### Utilities
 

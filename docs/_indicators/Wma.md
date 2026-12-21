@@ -5,19 +5,16 @@ type: moving-average
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_wma**(*quotes, lookback_periods, candle_part=CandlePart.CLOSE*)</span>
+> **get_wma**(*quotes, lookback_periods, candle_part=CandlePart.CLOSE*)
+{: .indicator-syntax}
 
 ## Parameters
 
-<!-- markdownlint-disable MD051 -- #candlepart-options resolves via Jekyll {% include candlepart-options.md %} below -->
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) in the moving average.  Must be greater than 0.
-| `candle_part` | CandlePart, *default CandlePart.CLOSE* | Specify candle part to evaluate.  See [CandlePart options](#candlepart-options) below.
-<!-- markdownlint-enable MD051 -->
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int | Number of periods (`N`) in the moving average.  Must be greater than 0. |
+| `candle_part` | CandlePart, *default CandlePart.CLOSE* | Specify candle part to evaluate.  See [CandlePart options]({{site.baseurl}}/indicators/Wma/#candlepart-options) below. |
 
 ### Historical quotes requirements
 
@@ -41,10 +38,10 @@ WMAResults[WMAResult]
 
 ### WMAResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `wma` | float, Optional | Weighted moving average
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `wma` | float, Optional | Weighted moving average |
 
 ### Utilities
 

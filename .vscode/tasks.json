@@ -20,8 +20,22 @@
   },
   // tasks
   "tasks": [
+    // ===================================
+    // Setup, install, and update
+    // ===================================
     {
-      "label": "Install: Ruby Packages (docs)",
+      "label": "Setup: Developer tools",
+      "detail": "Install ShellCheck and actionlint",
+      "type": "shell",
+      "command": "bash scripts/setup-tools.sh"
+    },
+    {
+      "label": "Install: Python packages",
+      "type": "shell",
+      "command": "python -m pip install -r requirements.txt && python -m pip install -r requirements-test.txt"
+    },
+    {
+      "label": "Install: Ruby packages (docs)",
       "type": "shell",
       "command": "bundle install --jobs 4 && bundle clean --force",
       "options": {
@@ -33,17 +47,12 @@
       }
     },
     {
-      "label": "Install: Python Packages",
-      "type": "shell",
-      "command": "python -m pip install -r requirements.txt && python -m pip install -r requirements-test.txt"
-    },
-    {
-      "label": "Update: Python Packages",
+      "label": "Update: Python packages",
       "type": "shell",
       "command": "python -m pip install -U -r requirements.txt && python -m pip install -U -r requirements-test.txt"
     },
     {
-      "label": "Update: Ruby Packages (docs)",
+      "label": "Update: Ruby packages (docs)",
       "type": "shell",
       "command": "bundle update --conservative && bundle clean --force",
       "options": {
@@ -55,35 +64,52 @@
       }
     },
     {
-      "label": "Update: All Packages",
-      "dependsOrder": "sequence",
+      "label": "Update: All code dependencies",
+      "detail": "Update Python and Ruby packages",
       "dependsOn": [
-        "Update: Python Packages",
-        "Update: Ruby Packages (docs)"
-      ]
+        "Update: Python packages",
+        "Update: Ruby packages (docs)"
+      ],
+      "dependsOrder": "sequence"
+    },
+    // ===================================
+    // Lint and format
+    // ===================================
+    {
+      "label": "Lint: All (verify)",
+      "detail": "Run every lint check and the type check",
+      "dependsOn": [
+        "Lint: Ruff (verify)",
+        "Lint: Markdown (verify)",
+        "Lint: Workflows",
+        "Lint: Shell",
+        "Lint: Typecheck"
+      ],
+      "dependsOrder": "sequence"
     },
     {
-      "label": "Build",
+      "label": "Lint: All (fix)",
+      "detail": "Apply Ruff and markdownlint fixes",
+      "dependsOn": [
+        "Lint: Ruff (fix)",
+        "Lint: Markdown (fix)"
+      ],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "Lint: Ruff (verify)",
+      "detail": "Check lint and formatting with Ruff",
       "type": "shell",
-      "command": "python -m pip install -r requirements.txt && python -m pip install -r requirements-test.txt",
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      }
+      "command": "python -m ruff check . && python -m ruff format --check ."
     },
     {
-      "label": "Lint: Code",
-      "type": "shell",
-      "command": "python -m ruff check . && python -m ruff format --check .",
-      "group": "test"
-    },
-    {
-      "label": "Lint: Code (fix)",
+      "label": "Lint: Ruff (fix)",
+      "detail": "Apply Ruff fixes and formatting",
       "type": "shell",
       "command": "python -m ruff check --fix . && python -m ruff format ."
     },
     {
-      "label": "Lint: Markdown files",
+      "label": "Lint: Markdown (verify)",
       "detail": "Run markdownlint over documentation",
       "type": "shell",
       "command": "pnpm dlx markdownlint-cli2",
@@ -91,12 +117,33 @@
       "problemMatcher": "$markdownlint"
     },
     {
-      "label": "Lint: Markdown files (fix)",
+      "label": "Lint: Markdown (fix)",
       "detail": "Auto-fix markdown formatting issues",
       "type": "shell",
       "command": "pnpm dlx markdownlint-cli2 --fix",
       "problemMatcher": "$markdownlint"
     },
+    {
+      "label": "Lint: Workflows",
+      "detail": "Run actionlint across the workflows, with ShellCheck on every run: block",
+      "type": "shell",
+      "command": "actionlint"
+    },
+    {
+      "label": "Lint: Shell",
+      "detail": "Run ShellCheck on every tracked shell script",
+      "type": "shell",
+      "command": "shellcheck -x -P SCRIPTDIR $(git ls-files '*.sh')"
+    },
+    {
+      "label": "Lint: Typecheck",
+      "detail": "Type-check with Pyright",
+      "type": "shell",
+      "command": "python -m pyright"
+    },
+    // ===================================
+    // Test
+    // ===================================
     {
       "label": "Test: All",
       "dependsOrder": "parallel",
@@ -137,11 +184,27 @@
       "type": "shell",
       "command": "python -m pytest -m localization -vr A"
     },
+    // ===================================
+    // Verify
+    // ===================================
+    {
+      "label": "Verify: All",
+      "detail": "Run the completion gate: lint, type check, and unit tests",
+      "dependsOn": [
+        "Lint: All (verify)",
+        "Test: Unit (default)"
+      ],
+      "dependsOrder": "sequence",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    // ===================================
+    // Run and benchmark
+    // ===================================
     {
       "label": "Run: Doc Site with LiveReload",
       "type": "shell",
       "command": "bundle exec jekyll serve --livereload --open-url",
-      "dependsOn": "Install: Ruby Packages (docs)",
+      "dependsOn": "Install: Ruby packages (docs)",
       "dependsOrder": "sequence",
       "isBackground": true,
       "options": {

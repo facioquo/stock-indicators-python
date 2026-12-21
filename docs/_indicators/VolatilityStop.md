@@ -5,17 +5,16 @@ type: stop-and-reverse
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_volatility_stop**(*quotes, lookback_periods=7, multiplier=3*)</span>
+> **get_volatility_stop**(*quotes, lookback_periods=7, multiplier=3*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 7* | Number of periods (`N`) ATR lookback window.  Must be greater than 1.
-| `multiplier` | float, *default 3* | ATR multiplier for the offset.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, *default 7* | Number of periods (`N`) ATR lookback window.  Must be greater than 1. |
+| `multiplier` | float, *default 3* | ATR multiplier for the offset.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -39,13 +38,13 @@ VolatilityStopResults[VolatilityStopResult]
 
 ### VolatilityStopResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `sar` | float, Optional | Stop and Reverse value contains both Upper and Lower segments
-| `is_stop` | bool, Optional | Indicates a trend reversal
-| `upper_band` | float, Optional | Upper band only (bearish/red)
-| `lower_band` | float, Optional | Lower band only (bullish/green)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `sar` | float, Optional | Stop and Reverse value contains both Upper and Lower segments |
+| `is_stop` | bool, Optional | Indicates a trend reversal |
+| `upper_band` | float, Optional | Upper band only (bearish/red) |
+| `lower_band` | float, Optional | Lower band only (bullish/green) |
 
 `upper_band` and `lower_band` values are provided to differentiate bullish vs bearish trends and to clearly demark trend reversal.  `sar` is the contiguous combination of both upper and lower line data.
 

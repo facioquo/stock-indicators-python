@@ -5,19 +5,18 @@ type: price-pattern
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_pivots**(*quotes, left_span=2, right_span=2, max_trend_periods=20, end_type=EndType.HIGH_LOW*)</span>
+> **get_pivots**(*quotes, left_span=2, right_span=2, max_trend_periods=20, end_type=EndType.HIGH_LOW*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `left_span` | int, *default 2* | Left evaluation window span width (`L`).  Must be at least 2.
-| `right_span` | int, *default 2* | Right evaluation window span width (`R`).  Must be at least 2.
-| `max_trend_periods` | int, *default 20* | Number of periods (`N`) in evaluation window.  Must be greater than `leftSpan`.
-| `end_type` | EndType, *default EndType.HIGH_LOW* | Determines whether `close` or `high/low` are used to find end points.  See [EndType options](#endtype-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `left_span` | int, *default 2* | Left evaluation window span width (`L`).  Must be at least 2. |
+| `right_span` | int, *default 2* | Right evaluation window span width (`R`).  Must be at least 2. |
+| `max_trend_periods` | int, *default 20* | Number of periods (`N`) in evaluation window.  Must be greater than `leftSpan`. |
+| `end_type` | EndType, *default EndType.HIGH_LOW* | Determines whether `close` or `high/low` are used to find end points.  See [EndType options](#endtype-options) below. |
 
 The total evaluation window size is `L+R+1`.
 
@@ -33,10 +32,10 @@ You must have at least `L+R+1` periods of `quotes` to cover the warmup periods; 
 from stock_indicators.indicators.common.enums import EndType
 ```
 
-| type | description
-|-- |--
-| `CLOSE` | Chevron point identified from `close` price
-| `HIGH_LOW` | Chevron point identified from `high` and `low` price (default)
+| type | description |
+| -- | -- |
+| `CLOSE` | Chevron point identified from `close` price |
+| `HIGH_LOW` | Chevron point identified from `high` and `low` price (default) |
 
 ## Return
 
@@ -54,15 +53,15 @@ PivotsResults[PivotsResult]
 
 ### PivotsResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `high_point` | Decimal, Optional | Value indicates a **high** point; otherwise `None` is returned.
-| `low_point` | Decimal, Optional | Value indicates a **low** point; otherwise `None` is returned.
-| `high_line` | Decimal, Optional | Drawn line between two high points in the `max_trend_periods`
-| `low_line` | Decimal, Optional | Drawn line between two low points in the `max_trend_periods`
-| `high_trend` | PivotTrend, Optional | Enum that represents higher high or lower high.  See [PivotTrend values](#pivottrend-values) below.
-| `low_trend` | PivotTrend, Optional | Enum that represents higher low or lower low.  See [PivotTrend values](#pivottrend-values) below.
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `high_point` | Decimal, Optional | Value indicates a **high** point; otherwise `None` is returned. |
+| `low_point` | Decimal, Optional | Value indicates a **low** point; otherwise `None` is returned. |
+| `high_line` | Decimal, Optional | Drawn line between two high points in the `max_trend_periods` |
+| `low_line` | Decimal, Optional | Drawn line between two low points in the `max_trend_periods` |
+| `high_trend` | PivotTrend, Optional | Enum that represents higher high or lower high.  See [PivotTrend values](#pivottrend-values) below. |
+| `low_trend` | PivotTrend, Optional | Enum that represents higher low or lower low.  See [PivotTrend values](#pivottrend-values) below. |
 
 #### PivotTrend values
 
@@ -70,12 +69,12 @@ PivotsResults[PivotsResult]
 from stock_indicators.indicators.common.enums import PivotTrend
 ```
 
-| type | description
-|-- |--
-| `PivotTrend.HH` | Higher high
-| `PivotTrend.LH` | Lower high
-| `PivotTrend.HL` | Higher low
-| `PivotTrend.LL` | Lower low
+| type | description |
+| -- | -- |
+| `PivotTrend.HH` | Higher high |
+| `PivotTrend.LH` | Lower high |
+| `PivotTrend.HL` | Higher low |
+| `PivotTrend.LL` | Lower low |
 
 ### Utilities
 

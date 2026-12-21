@@ -5,18 +5,17 @@ type: moving-average
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_alma**(*quotes, lookback_periods=9, offset=0.85, sigma=6*)</span>
+> **get_alma**(*quotes, lookback_periods=9, offset=0.85, sigma=6*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 9* | Number of periods (`N`) in the moving average.  Must be greater than 1, but is typically in the 5-20 range.
-| `offset` | float, *default 0.85* | Adjusts smoothness versus responsiveness on a scale from 0 to 1; where 1 is max responsiveness.
-| `sigma` | float, *default 6* | Defines the width of the Gaussian [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution).  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, *default 9* | Number of periods (`N`) in the moving average.  Must be greater than 1, but is typically in the 5-20 range. |
+| `offset` | float, *default 0.85* | Adjusts smoothness versus responsiveness on a scale from 0 to 1; where 1 is max responsiveness. |
+| `sigma` | float, *default 6* | Defines the width of the Gaussian [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution).  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -38,10 +37,10 @@ ALMAResults[ALMAResult]
 
 ### ALMAResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `alma` | float, Optional | Arnaud Legoux Moving Average
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `alma` | float, Optional | Arnaud Legoux Moving Average |
 
 ### Utilities
 

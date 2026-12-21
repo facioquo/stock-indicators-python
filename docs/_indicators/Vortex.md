@@ -5,16 +5,15 @@ type: price-trend
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_vortex**(*quotes, lookback_periods*)</span>
+> **get_vortex**(*quotes, lookback_periods*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) to consider.  Must be greater than 1 and is usually between 14 and 30.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int | Number of periods (`N`) to consider.  Must be greater than 1 and is usually between 14 and 30. |
 
 ### Historical quotes requirements
 
@@ -36,11 +35,11 @@ VortexResults[VortexResult]
 
 ### VortexResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `pvi` | float, Optional | Positive Vortex Indicator (VI+)
-| `nvi` | float, Optional | Negative Vortex Indicator (VI-)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `pvi` | float, Optional | Positive Vortex Indicator (VI+) |
+| `nvi` | float, Optional | Negative Vortex Indicator (VI-) |
 
 ### Utilities
 

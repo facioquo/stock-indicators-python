@@ -6,16 +6,15 @@ type: price-trend
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_elder_ray**(*quotes, lookback_periods=13*)</span>
+> **get_elder_ray**(*quotes, lookback_periods=13*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 13*  | Number of periods (`N`) for the underlying EMA evaluation.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, *default 13* | Number of periods (`N`) for the underlying EMA evaluation.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -39,12 +38,12 @@ ElderRayResults[ElderRayResult]
 
 ### ElderRayResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `ema` | float, Optional | Exponential moving average of Close price
-| `bull_power` | float, Optional | Bull Power
-| `bear_power` | float, Optional | Bear Power
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `ema` | float, Optional | Exponential moving average of Close price |
+| `bull_power` | float, Optional | Bull Power |
+| `bear_power` | float, Optional | Bear Power |
 
 ### Utilities
 

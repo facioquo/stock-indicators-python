@@ -5,19 +5,16 @@ type: moving-average
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_sma**(*quotes, lookback_periods, candle_part=CandlePart.CLOSE*)</span>
+> **get_sma**(*quotes, lookback_periods, candle_part=CandlePart.CLOSE*)
+{: .indicator-syntax}
 
 ## Parameters
 
-<!-- markdownlint-disable MD051 -- #candlepart-options resolves via Jekyll {% include candlepart-options.md %} below -->
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) in the lookback window.  Must be greater than 0.
-| `candle_part` | CandlePart, *default CandlePart.CLOSE* | Specify candle part to evaluate.  See [CandlePart options](#candlepart-options) below.
-<!-- markdownlint-enable MD051 -->
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int | Number of periods (`N`) in the lookback window.  Must be greater than 0. |
+| `candle_part` | CandlePart, *default CandlePart.CLOSE* | Specify candle part to evaluate.  See [CandlePart options]({{site.baseurl}}/indicators/Sma/#candlepart-options) below. |
 
 ### Historical quotes requirements
 
@@ -41,10 +38,10 @@ SMAResults[SMAResult]
 
 ### SMAResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `sma` | float, Optional | Simple moving average
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `sma` | float, Optional | Simple moving average |
 
 ### Utilities
 
@@ -70,29 +67,30 @@ results = indicators.get_sma(quotes, 20, CandlePart.CLOSE)
 
 ---
 
-# Extended analysis
+## Extended analysis
 
 This indicator has an extended version with more analysis.
 
-><span class="indicator-syntax">**get_sma_analysis**(*quotes, lookback_periods*)</span>
+> **get_sma_analysis**(*quotes, lookback_periods*)
+{: .indicator-syntax}
 
-## Return with analysis
+### Return with analysis
 
 ```python
 SMAAnalysisResults[SMAAnalysisResult]
 ```
 
-### SMAAnalysisResult
+#### SMAAnalysisResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `sma` | float, Optional | Simple moving average
-| `mad` | float, Optional | Mean absolute deviation
-| `mse` | float, Optional | Mean square error
-| `mape` | float, Optional | Mean absolute percentage error
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `sma` | float, Optional | Simple moving average |
+| `mad` | float, Optional | Mean absolute deviation |
+| `mse` | float, Optional | Mean square error |
+| `mape` | float, Optional | Mean absolute percentage error |
 
-## Example for analysis
+### Example for analysis
 
 ```python
 # usage

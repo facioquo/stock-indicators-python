@@ -5,17 +5,16 @@ type: price-trend
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_super_trend**(*quotes, lookback_periods=10, multiplier=3*)</span>
+> **get_super_trend**(*quotes, lookback_periods=10, multiplier=3*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 10* | Number of periods (`N`) for the ATR evaluation.  Must be greater than 1 and is usually set between 7 and 14.
-| `multiplier` | float, *default 3* | Multiplier sets the ATR band width.  Must be greater than 0 and is usually set around 2 to 3.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, *default 10* | Number of periods (`N`) for the ATR evaluation.  Must be greater than 1 and is usually set between 7 and 14. |
+| `multiplier` | float, *default 3* | Multiplier sets the ATR band width.  Must be greater than 0 and is usually set around 2 to 3. |
 
 ### Historical quotes requirements
 
@@ -39,12 +38,12 @@ SuperTrendResults[SuperTrendResult]
 
 ### SuperTrendResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `super_trend` | Decimal, Optional | SuperTrend line contains both Upper and Lower segments
-| `upper_band` | Decimal, Optional | Upper band only (bearish/red)
-| `lower_band` | Decimal, Optional | Lower band only (bullish/green)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `super_trend` | Decimal, Optional | SuperTrend line contains both Upper and Lower segments |
+| `upper_band` | Decimal, Optional | Upper band only (bearish/red) |
+| `lower_band` | Decimal, Optional | Lower band only (bullish/green) |
 
 `upper_band` and `lower_band` values are provided to differentiate bullish vs bearish trends and to clearly demark trend reversal.  `super_trend` is the contiguous combination of both upper and lower line data.
 

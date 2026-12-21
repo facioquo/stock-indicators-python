@@ -5,18 +5,17 @@ type: price-channel
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_ma_envelopes**(*quotes, lookback_periods, percent_offset=2.5, ma_type=MAType.SMA*)</span>
+> **get_ma_envelopes**(*quotes, lookback_periods, percent_offset=2.5, ma_type=MAType.SMA*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) in the moving average.  Must be greater than 1.
-| `percent_offset` | float, *default 2.5* | Percent offset for envelope width.  Example: 3.5% would be entered as 3.5 (not 0.035).  Must be greater than 0.  Typical values range from 2 to 10.
-| `ma_type` | MAType, *default MAType.SMA* | Type of moving average (e.g. SMA, EMA, HMA).  See [MAType options](#matype-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int | Number of periods (`N`) in the moving average.  Must be greater than 1. |
+| `percent_offset` | float, *default 2.5* | Percent offset for envelope width.  Example: 3.5% would be entered as 3.5 (not 0.035).  Must be greater than 0.  Typical values range from 2 to 10. |
+| `ma_type` | MAType, *default MAType.SMA* | Type of moving average (e.g. SMA, EMA, HMA).  See [MAType options](#matype-options) below. |
 
 ### Historical quotes requirements
 
@@ -30,17 +29,17 @@ See links in the supported [MAType options](#matype-options) section below for d
 from stock_indicators.indicators.common.enums import MAType
 ```
 
-| type | description
-|-- |--
-| `MAType.ALMA` | [Arnaud Legoux Moving Average](../Alma#content)
-| `MAType.DEMA` | [Double Exponential Moving Average](../Dema#content)
-| `MAType.EPMA` | [Endpoint Moving Average](../Epma#content)
-| `MAType.EMA` | [Exponential Moving Average](../Ema#content)
-| `MAType.HMA` | [Hull Moving Average](../Hma#content)
-| `MAType.SMA` | [Simple Moving Average](../Sma#content) (default)
-| `MAType.SMMA` | [Smoothed Moving Average](../Smma#content)
-| `MAType.TEMA` | [Triple Exponential Moving Average](../Tema#content)
-| `MAType.WMA` | [Weighted Moving Average](../Wma#content)
+| type | description |
+| -- | -- |
+| `MAType.ALMA` | [Arnaud Legoux Moving Average](../Alma#content) |
+| `MAType.DEMA` | [Double Exponential Moving Average](../Dema#content) |
+| `MAType.EPMA` | [Endpoint Moving Average](../Epma#content) |
+| `MAType.EMA` | [Exponential Moving Average](../Ema#content) |
+| `MAType.HMA` | [Hull Moving Average](../Hma#content) |
+| `MAType.SMA` | [Simple Moving Average](../Sma#content) (default) |
+| `MAType.SMMA` | [Smoothed Moving Average](../Smma#content) |
+| `MAType.TEMA` | [Triple Exponential Moving Average](../Tema#content) |
+| `MAType.WMA` | [Weighted Moving Average](../Wma#content) |
 
 >&#128681;  **Warning**: For ALMA, default values are used for `offset` and `sigma`.
 
@@ -60,12 +59,12 @@ MAEnvelopeResults[MAEnvelopeResult]
 
 ### MaEnvelopeResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `center_line` | float, Optional | Moving average
-| `upper_envelope` | float, Optional | Upper envelope band
-| `lower_envelope` | float, Optional | Lower envelope band
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `center_line` | float, Optional | Moving average |
+| `upper_envelope` | float, Optional | Upper envelope band |
+| `lower_envelope` | float, Optional | Lower envelope band |
 
 The moving average `center_line` is based on the `ma_type` type specified.
 

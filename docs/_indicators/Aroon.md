@@ -5,16 +5,15 @@ type: price-trend
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_aroon**(*quotes, lookback_periods=25*)</span>
+> **get_aroon**(*quotes, lookback_periods=25*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- | -- | --
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 25* | Number of periods (`N`) for the lookback evaluation.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, *default 25* | Number of periods (`N`) for the lookback evaluation.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -36,12 +35,12 @@ AroonResults[AroonResult]
 
 ### AroonResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `aroon_up` | float, Optional | Based on last High price
-| `aroon_down` | float, Optional | Based on last Low price
-| `oscillator` | float, Optional | AroonUp - AroonDown
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `aroon_up` | float, Optional | Based on last High price |
+| `aroon_down` | float, Optional | Based on last Low price |
+| `oscillator` | float, Optional | AroonUp - AroonDown |
 
 ### Utilities
 

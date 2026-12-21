@@ -5,18 +5,17 @@ type: price-channel
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_rolling_pivots**(*quotes, window_periods, offset_periods, point_type=PivotPointType.STANDARD*)</span>
+> **get_rolling_pivots**(*quotes, window_periods, offset_periods, point_type=PivotPointType.STANDARD*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `window_periods` | int | Number of periods (`W`) in the evaluation window.  Must be greater than 0 to calculate; but is typically specified in the 5-20 range.
-| `offset_periods` | int | Number of periods (`F`) to offset the window from the current period.  Must be greater than or equal to 0 and is typically less than or equal to `W`.
-| `point_type` | PivotPointType, *default PivotPointType.STANDARD* | Type of Pivot Point. See [PivotPointType options](#pivotpointtype-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `window_periods` | int | Number of periods (`W`) in the evaluation window.  Must be greater than 0 to calculate; but is typically specified in the 5-20 range. |
+| `offset_periods` | int | Number of periods (`F`) to offset the window from the current period.  Must be greater than or equal to 0 and is typically less than or equal to `W`. |
+| `point_type` | PivotPointType, *default PivotPointType.STANDARD* | Type of Pivot Point. See [PivotPointType options](#pivotpointtype-options) below. |
 
 For example, a window of 8 with an offset of 4 would evaluate quotes like: `W W W W W W W W F F  F F C`, where `W` is the window included in the Pivot Point calculation, and `F` is the distance from the current evaluation position `C`.  A `quotes` with daily bars using `W/F` values of `20/10` would most closely match the `month` variant of the traditional [Pivot Points](../PivotPoints#content) indicator.
 
@@ -32,13 +31,13 @@ You must have at least `W+F` periods of `quotes` to cover the warmup periods.
 from stock_indicators.indicators.common.enums import PivotPointType
 ```
 
-| type | description
-|-- |--
-| `PivotPointType.STANDARD` | Floor Trading (default)
-| `PivotPointType.CAMARILLA` | Camarilla
-| `PivotPointType.DEMARK` | Demark
-| `PivotPointType.FIBONACCI` | Fibonacci
-| `PivotPointType.WOODIE` | Woodie
+| type | description |
+| -- | -- |
+| `PivotPointType.STANDARD` | Floor Trading (default) |
+| `PivotPointType.CAMARILLA` | Camarilla |
+| `PivotPointType.DEMARK` | Demark |
+| `PivotPointType.FIBONACCI` | Fibonacci |
+| `PivotPointType.WOODIE` | Woodie |
 
 ## Return
 
@@ -54,16 +53,16 @@ RollingPivotsResults[RollingPivotsResult]
 
 ### RollingPivotsResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `r3` | Decimal, Optional | Resistance level 3
-| `r2` | Decimal, Optional | Resistance level 2
-| `r1` | Decimal, Optional | Resistance level 1
-| `pp` | Decimal, Optional | Pivot Point
-| `s1` | Decimal, Optional | Support level 1
-| `s2` | Decimal, Optional | Support level 2
-| `s3` | Decimal, Optional | Support level 3
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `r3` | Decimal, Optional | Resistance level 3 |
+| `r2` | Decimal, Optional | Resistance level 2 |
+| `r1` | Decimal, Optional | Resistance level 1 |
+| `pp` | Decimal, Optional | Pivot Point |
+| `s1` | Decimal, Optional | Support level 1 |
+| `s2` | Decimal, Optional | Support level 2 |
+| `s3` | Decimal, Optional | Support level 3 |
 
 ### Utilities
 

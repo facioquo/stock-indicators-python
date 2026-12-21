@@ -5,16 +5,15 @@ type: numerical-analysis
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_slope**(*quotes, lookback_periods*)</span>
+> **get_slope**(*quotes, lookback_periods*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) for the linear regression.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int | Number of periods (`N`) for the linear regression.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -38,14 +37,14 @@ SlopeResults[SlopeResult]
 
 ### SlopeResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `slope` | float, Optional | Slope `m` of the best-fit line of Close price
-| `intercept` | float, Optional | Y-Intercept `b` of the best-fit line
-| `stdev` | float, Optional | Standard Deviation of Close price over `N` lookback periods
-| `r_squared` | float, Optional | R-Squared (R&sup2;), aka Coefficient of Determination
-| `line` | Decimal, Optional | Best-fit line `y` over the last 'N' periods (i.e. `y=mx+b` using last period values)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `slope` | float, Optional | Slope `m` of the best-fit line of Close price |
+| `intercept` | float, Optional | Y-Intercept `b` of the best-fit line |
+| `stdev` | float, Optional | Standard Deviation of Close price over `N` lookback periods |
+| `r_squared` | float, Optional | R-Squared (R&sup2;), aka Coefficient of Determination |
+| `line` | Decimal, Optional | Best-fit line `y` over the last 'N' periods (i.e. `y=mx+b` using last period values) |
 
 ### Utilities
 

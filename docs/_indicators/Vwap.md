@@ -5,19 +5,19 @@ type: moving-average
 layout: indicator
 ---
 
-# {{ page.title }}
+> **get_vwap**(*quotes, start=None*)
+{: .indicator-syntax}
 
-><span class="indicator-syntax">**get_vwap**(*quotes, start=None*)</span>
-
-><span class="indicator-syntax">**get_vwap**(*quotes, year, month=1, day=1, hour=0, minute=0*)</span>
+> **get_vwap**(*quotes, year, month=1, day=1, hour=0, minute=0*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `start` | datetime, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided.
-| `year`, `month`, `day`, `hour`, `minute`| int, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `start` | datetime, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided. |
+| `year`, `month`, `day`, `hour`, `minute` | int, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided. |
 
 ### Historical quotes requirements
 
@@ -40,10 +40,10 @@ VWAPResults[VWAPResult]
 
 ### VWAPResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `vwap` | float, Optional | Volume Weighted Average Price
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `vwap` | float, Optional | Volume Weighted Average Price |
 
 ### Utilities
 

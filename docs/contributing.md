@@ -5,8 +5,6 @@ relative_path: pages/contributing.md
 layout: page
 ---
 
-# Contributing guidelines
-
 [![Codacy quality grade](https://app.codacy.com/project/badge/Grade/3f55a14f5dc14a0eba41f86006c1185b)](https://app.codacy.com/gh/facioquo/stock-indicators-python/dashboard)
 [![Codacy code coverage](https://app.codacy.com/project/badge/Coverage/3f55a14f5dc14a0eba41f86006c1185b)](https://app.codacy.com/gh/facioquo/stock-indicators-python/dashboard)
 
@@ -52,6 +50,7 @@ For new features, submit a Feature Issue.
 - Recommended tools: Git, Python 3.8+, Docker (optional), and Visual Studio Code (see `.vscode/extensions.json` for recommended extensions).
 - This project supports [VS Code Dev Containers](https://code.visualstudio.com/docs/remote/containers) for a consistent development environment. Open the project in VS Code and select "Reopen in Container" (requires the Dev Containers extension).
 - Local installs are plain `pip + venv`; no Poetry/Conda/Hatch required.
+- Run the `Setup: Developer tools` VS Code task, or `bash scripts/setup-tools.sh`, to install ShellCheck and actionlint (which needs Go). The dev container runs it for you.
 
 ---
 
@@ -211,11 +210,11 @@ If you want to contribute administratively, do code reviews, or provide general 
 
 We use the `setuptools_scm` tool for [semantic versioning](https://semver.org).  It detects the version number from `git tag` in the [GitHub Actions build](https://github.com/facioquo/stock-indicators-python/deployments/pypi).
 
-Type | Format | Description
------------- | ------ | -----------
-Major | `x.-.-` | A significant deviation with major breaking changes.
-Minor | `-.x.-` | A new feature, usually new non-breaking change, such as adding an indicator.  Minor breaking changes may occur here and are denoted in the [release notes](https://github.com/facioquo/stock-indicators-python/releases).
-Patch | `-.-.x` | A small bug fix, chore, or documentation change.
+| Type | Format | Description |
+| -- | -- | -- |
+| Major | `x.-.-` | A significant deviation with major breaking changes. |
+| Minor | `-.x.-` | A new feature, usually new non-breaking change, such as adding an indicator.  Minor breaking changes may occur here and are denoted in the [release notes](https://github.com/facioquo/stock-indicators-python/releases). |
+| Patch | `-.-.x` | A small bug fix, chore, or documentation change. |
 
 After one of our repository administrators creates a `git tag` on the `main` branch, reflecting the new version number, the `PyPI` deployment workflow will start.  After the new package is published, they'll publicly post the [release record](https://github.com/facioquo/stock-indicators-python/releases) with [automatically generated notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes) and other information.
 

@@ -281,12 +281,13 @@ a {
   }
 
   // CUSTOM FOR PYTHON SITE
-  span.indicator-syntax {
+  .indicator-syntax {
     font-size: 1.25rem;
   }
 
-  span.qna-dataframe {
+  .qna-dataframe {
     font-size: 0.8rem;
+    font-style: normal;
   }
   // END CUSTOM
 

@@ -5,17 +5,16 @@ type: oscillator
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_trix**(*quotes, lookback_periods, signal_periods=None*)</span>
+> **get_trix**(*quotes, lookback_periods, signal_periods=None*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) in each of the the exponential moving averages.  Must be greater than 0.
-| `signal_periods` | int, Optional | Number of periods in the moving average of TRIX.  Must be greater than 0, if specified.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int | Number of periods (`N`) in each of the the exponential moving averages.  Must be greater than 0. |
+| `signal_periods` | int, Optional | Number of periods in the moving average of TRIX.  Must be greater than 0, if specified. |
 
 ### Historical quotes requirements
 
@@ -39,12 +38,12 @@ TRIXResults[TRIXResult]
 
 ### TRIXResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `ema3` | float, Optional | 3 EMAs of the Close price
-| `trix` | float, Optional | Rate of Change of 3 EMAs
-| `signal` | float, Optional | SMA of `trix` based on `signal_periods` periods, if specified
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `ema3` | float, Optional | 3 EMAs of the Close price |
+| `trix` | float, Optional | Rate of Change of 3 EMAs |
+| `signal` | float, Optional | SMA of `trix` based on `signal_periods` periods, if specified |
 
 ### Utilities
 

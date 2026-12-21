@@ -5,17 +5,16 @@ type: price-channel
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_stdev_channels**(*quotes, lookback_periods=20, standard_deviations=2*)</span>
+> **get_stdev_channels**(*quotes, lookback_periods=20, standard_deviations=2*)
+{: .indicator-syntax}
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, Optional, *default 20*  | Size (`N`) of the evaluation window.  Must be `None` or greater than 1 to calculate.  A `None` value will produce a full `quotes` evaluation window ([see below](#alternative-depiction-for-full-quotes-variant)).
-| `standard_deviations` | int, *default 2*  | Width of bands.  Standard deviations (`D`) from the regression line.  Must be greater than 0.  Default is 2.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
+| `lookback_periods` | int, Optional, *default 20* | Size (`N`) of the evaluation window.  Must be `None` or greater than 1 to calculate.  A `None` value will produce a full `quotes` evaluation window ([see below](#alternative-depiction-for-full-quotes-variant)). |
+| `standard_deviations` | int, *default 2* | Width of bands.  Standard deviations (`D`) from the regression line.  Must be greater than 0.  Default is 2. |
 
 ### Historical quotes requirements
 
@@ -39,13 +38,13 @@ StdevChannelsResults[StdevChannelsResult]
 
 ### StdevChannelsResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `center_line` | float, Optional | Linear regression line (center line)
-| `upper_channel` | float, Optional | Upper line is `D` standard deviations above the center line
-| `lower_channel` | float, Optional | Lower line is `D` standard deviations below the center line
-| `break_point` | bool | Helper information.  Indicates first point in new window.
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `center_line` | float, Optional | Linear regression line (center line) |
+| `upper_channel` | float, Optional | Upper line is `D` standard deviations above the center line |
+| `lower_channel` | float, Optional | Lower line is `D` standard deviations below the center line |
+| `break_point` | bool | Helper information.  Indicates first point in new window. |
 
 ### Utilities
 
