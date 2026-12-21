@@ -2,7 +2,11 @@
 name: stock-indicators-python
 services:
   docs:
-    image: ruby:3.3
+    build:
+      dockerfile_inline: |
+        FROM ruby:3.3
+        # Jekyll Minifier needs a JavaScript runtime for production builds.
+        COPY --from=node:26-slim /usr/local/bin/node /usr/local/bin/node
     working_dir: /repo/docs
     environment:
       # Passed through only when the host sets it; an empty token is rejected.
