@@ -212,11 +212,11 @@ If you want to contribute administratively, do code reviews, or provide general 
 
 We use the `setuptools_scm` tool for [semantic versioning](https://semver.org).  It detects the version number from `git tag` in the [GitHub Actions build](https://github.com/facioquo/stock-indicators-python/deployments/pypi).
 
-Type | Format | Description
------------- | ------ | -----------
-Major | `x.-.-` | A significant deviation with major breaking changes.
-Minor | `-.x.-` | A new feature, usually new non-breaking change, such as adding an indicator.  Minor breaking changes may occur here and are denoted in the [release notes](https://github.com/facioquo/stock-indicators-python/releases).
-Patch | `-.-.x` | A small bug fix, chore, or documentation change.
+| Type | Format | Description |
+| -- | -- | -- |
+| Major | `x.-.-` | A significant deviation with major breaking changes. |
+| Minor | `-.x.-` | A new feature, usually new non-breaking change, such as adding an indicator.  Minor breaking changes may occur here and are denoted in the [release notes](https://github.com/facioquo/stock-indicators-python/releases). |
+| Patch | `-.-.x` | A small bug fix, chore, or documentation change. |
 
 After one of our repository administrators creates a `git tag` on the `main` branch, reflecting the new version number, the `PyPI` deployment workflow will start.  After the new package is published, they'll publicly post the [release record](https://github.com/facioquo/stock-indicators-python/releases) with [automatically generated notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes) and other information.
 

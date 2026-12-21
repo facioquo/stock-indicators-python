@@ -11,12 +11,12 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `rsi_periods` | int, *default 3* | Lookback period (`R`) for the close price RSI.  Must be greater than 1.
-| `streak_periods` | int, *default 2* | Lookback period (`S`) for the streak RSI.  Must be greater than 1.
-| `rank_periods` | int, *default 100* | Lookback period (`P`) for the Percentile Rank.  Must be greater than 1.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `rsi_periods` | int, *default 3* | Lookback period (`R`) for the close price RSI.  Must be greater than 1. |
+| `streak_periods` | int, *default 2* | Lookback period (`S`) for the streak RSI.  Must be greater than 1. |
+| `rank_periods` | int, *default 100* | Lookback period (`P`) for the Percentile Rank.  Must be greater than 1. |
 
 ### Historical quotes requirements
 
@@ -40,13 +40,13 @@ ConnorsRSIResults[ConnorsRSIResult]
 
 ### ConnorsRSIResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `rsi_close` | float, Optional | RSI(`R`) of the Close price.
-| `rsi_streak` | float, Optional | RSI(`S`) of the Streak.
-| `percent_rank` | float, Optional | Percentile rank of the period gain value.
-| `connors_rsi` | float, Optional | ConnorsRSI
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `rsi_close` | float, Optional | RSI(`R`) of the Close price. |
+| `rsi_streak` | float, Optional | RSI(`S`) of the Streak. |
+| `percent_rank` | float, Optional | Percentile rank of the period gain value. |
+| `connors_rsi` | float, Optional | ConnorsRSI |
 
 ### Utilities
 

@@ -13,9 +13,9 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] or Iterable[AlligatorResult] | Iterable of the [Quote]({{site.baseurl}}/guide/#historical-quotes) or [Alligator Result](../Alligator#content). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] or Iterable[AlligatorResult] | Iterable of the [Quote]({{site.baseurl}}/guide/#historical-quotes) or [Alligator Result](../Alligator#content). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
 
 ## Historical quotes requirements
 
@@ -39,13 +39,13 @@ GatorResults[GatorResult]
 
 ### GatorResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `upper` | float, Optional | Absolute value of Alligator `Jaw-Teeth`
-| `lower` | float, Optional | Absolute value of Alligator `Lips-Teeth`
-| `is_upper_expanding` | bool, Optional | Upper value is growing
-| `is_lower_expanding` | bool, Optional | Lower value is growing
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `upper` | float, Optional | Absolute value of Alligator `Jaw-Teeth` |
+| `lower` | float, Optional | Absolute value of Alligator `Lips-Teeth` |
+| `is_upper_expanding` | bool, Optional | Upper value is growing |
+| `is_lower_expanding` | bool, Optional | Lower value is growing |
 
 ### Utilities
 

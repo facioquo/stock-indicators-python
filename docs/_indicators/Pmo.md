@@ -11,10 +11,10 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `time_periods` | int, *default 35* | Number of periods (`T`) for ROC EMA smoothing.  Must be greater than 1.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `time_periods` | int, *default 35* | Number of periods (`T`) for ROC EMA smoothing.  Must be greater than 1. |
 
 ### Historical quotes requirements
 
@@ -38,11 +38,11 @@ PMOResults[PMOResult]
 
 ### PMOResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `pmo` | float, Optional | Price Momentum Oscillator
-| `signal` | float, Optional | Signal line is EMA of PMO
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `pmo` | float, Optional | Price Momentum Oscillator |
+| `signal` | float, Optional | Signal line is EMA of PMO |
 
 ### Utilities
 

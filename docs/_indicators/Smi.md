@@ -11,13 +11,13 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 13* | Lookback period (`N`) for the stochastic.  Must be greater than 0.
-| `first_smooth_periods` | int, *default 25* | First smoothing factor lookback.  Must be greater than 0.
-| `second_smooth_periods` | int, *default 2* | Second smoothing factor lookback.  Must be greater than 0.
-| `signal_periods` | int, *default 3* | EMA of SMI lookback periods.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 13* | Lookback period (`N`) for the stochastic.  Must be greater than 0. |
+| `first_smooth_periods` | int, *default 25* | First smoothing factor lookback.  Must be greater than 0. |
+| `second_smooth_periods` | int, *default 2* | Second smoothing factor lookback.  Must be greater than 0. |
+| `signal_periods` | int, *default 3* | EMA of SMI lookback periods.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -41,11 +41,11 @@ SMIResults[SMIResult]
 
 ### SMIResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `smi` | float, Optional | Stochastic Momentum Index (SMI)
-| `signal` | float, Optional | Signal line: an Exponential Moving Average (EMA) of SMI
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `smi` | float, Optional | Stochastic Momentum Index (SMI) |
+| `signal` | float, Optional | Signal line: an Exponential Moving Average (EMA) of SMI |
 
 ### Utilities
 

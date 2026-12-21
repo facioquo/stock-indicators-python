@@ -11,10 +11,10 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `sma_periods` | int, Optional | Number of periods (`N`) in the moving average of ADL.  Must be greater than 0, if specified.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `sma_periods` | int, Optional | Number of periods (`N`) in the moving average of ADL.  Must be greater than 0, if specified. |
 
 ### Historical quotes requirements
 
@@ -35,13 +35,13 @@ ADLResults[ADLResult]
 
 ### ADLResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `money_flow_multiplier` | float, Optional | Money Flow Multiplier
-| `money_flow_volume` | float, Optional | Money Flow Volume
-| `adl` | float | Accumulation Distribution Line (ADL)
-| `adl_sma` | float, Optional | Moving average (SMA) of ADL based on `sma_periods` periods, if specified
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `money_flow_multiplier` | float, Optional | Money Flow Multiplier |
+| `money_flow_volume` | float, Optional | Money Flow Volume |
+| `adl` | float | Accumulation Distribution Line (ADL) |
+| `adl_sma` | float, Optional | Moving average (SMA) of ADL based on `sma_periods` periods, if specified |
 
 >&#128681; **Warning**: absolute values in ADL and MFV are somewhat meaningless.  Use with caution.
 

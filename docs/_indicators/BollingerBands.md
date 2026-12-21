@@ -11,11 +11,11 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 20* | Number of periods (`N`) for the center line moving average.  Must be greater than 1 to calculate; however we suggest a larger period for statistically appropriate sample size.
-| `standard_deviations` | int, *default 2* | Width of bands.  Standard deviations (`D`) from the moving average.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 20* | Number of periods (`N`) for the center line moving average.  Must be greater than 1 to calculate; however we suggest a larger period for statistically appropriate sample size. |
+| `standard_deviations` | int, *default 2* | Width of bands.  Standard deviations (`D`) from the moving average.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -37,15 +37,15 @@ BollingerBandsResults[BollingerBandsResult]
 
 ### BollingerBandsResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `sma` | float, Optional | Simple moving average (SMA) of Close price (center line)
-| `upper_band` | float, Optional | Upper line is `D` standard deviations above the SMA
-| `lower_band` | float, Optional | Lower line is `D` standard deviations below the SMA
-| `percent_b` | float, Optional | `%B` is the location within the bands.  `(Price-lower_band)/(upper_band-lower_band)`
-| `z_score` | float, Optional | Z-Score of current Close price (number of standard deviations from mean)
-| `width` | float, Optional | Width as percent of SMA price.  `(upper_band-lower_band)/sma`
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `sma` | float, Optional | Simple moving average (SMA) of Close price (center line) |
+| `upper_band` | float, Optional | Upper line is `D` standard deviations above the SMA |
+| `lower_band` | float, Optional | Lower line is `D` standard deviations below the SMA |
+| `percent_b` | float, Optional | `%B` is the location within the bands.  `(Price-lower_band)/(upper_band-lower_band)` |
+| `z_score` | float, Optional | Z-Score of current Close price (number of standard deviations from mean) |
+| `width` | float, Optional | Width as percent of SMA price.  `(upper_band-lower_band)/sma` |
 
 ### Utilities
 

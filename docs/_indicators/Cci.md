@@ -11,10 +11,10 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 20* | Number of periods (`N`) in the moving average.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 20* | Number of periods (`N`) in the moving average.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -36,10 +36,10 @@ CCIResults[CCIResult]
 
 ### CciResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `cci` | float, Optional | Commodity Channel Index
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `cci` | float, Optional | Commodity Channel Index |
 
 ### Utilities
 

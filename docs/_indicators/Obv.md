@@ -11,10 +11,10 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `sma_periods` | int, Optional | Number of periods (`N`) in the moving average of OBV.  Must be greater than 0, if specified.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `sma_periods` | int, Optional | Number of periods (`N`) in the moving average of OBV.  Must be greater than 0, if specified. |
 
 ### Historical quotes requirements
 
@@ -36,11 +36,11 @@ OBVResults[OBVResult]
 
 ### ObvResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `obv` | float | On-balance Volume
-| `obv_sma` | float, Optional | Moving average (SMA) of OBV based on `sma_periods` periods, if specified
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `obv` | float | On-balance Volume |
+| `obv_sma` | float, Optional | Moving average (SMA) of OBV based on `sma_periods` periods, if specified |
 
 >&#128681; **Warning**: absolute values in OBV are somewhat meaningless. Use with caution.
 

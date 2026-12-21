@@ -11,11 +11,11 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `end_type` | EndType, *default EndType.CLOSE* | Determines whether `close` or `high/low` are used to measure percent change.  See [EndType options](#endtype-options) below.
-| `percent_change` | float,  *default 5* | Percent change required to establish a line endpoint.  Example: 3.5% would be entered as 3.5 (not 0.035).  Must be greater than 0.  Typical values range from 3 to 10.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `end_type` | EndType, *default EndType.CLOSE* | Determines whether `close` or `high/low` are used to measure percent change.  See [EndType options](#endtype-options) below. |
+| `percent_change` | float,  *default 5* | Percent change required to establish a line endpoint.  Example: 3.5% would be entered as 3.5 (not 0.035).  Must be greater than 0.  Typical values range from 3 to 10. |
 
 ### Historical quotes requirements
 
@@ -29,10 +29,10 @@ You must have at least two periods of `quotes` to cover the warmup periods, but 
 from stock_indicators.indicators.common.enums import EndType
 ```
 
-| type | description
-|-- |--
-| `EndType.CLOSE` | Percent change measured from `close` price (default)
-| `EndType.HIGH_LOW` | Percent change measured from `high` and `low` price
+| type | description |
+| -- | -- |
+| `EndType.CLOSE` | Percent change measured from `close` price (default) |
+| `EndType.HIGH_LOW` | Percent change measured from `high` and `low` price |
 
 ## Returns
 
@@ -54,13 +54,13 @@ ZigZagResults[ZigZagResult]
 
 ### ZigZagResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `zig_zag` | Decimal, Optional | Zig Zag line for `percent_change`
-| `point_type` | str, Optional | Zig Zag endpoint type (`H` for high point, `L` for low point)
-| `retrace_high` | Decimal, Optional | Retrace line for high points
-| `retrace_low` | Decimal, Optional | Retrace line for low points
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `zig_zag` | Decimal, Optional | Zig Zag line for `percent_change` |
+| `point_type` | str, Optional | Zig Zag endpoint type (`H` for high point, `L` for low point) |
+| `retrace_high` | Decimal, Optional | Retrace line for high points |
+| `retrace_low` | Decimal, Optional | Retrace line for low points |
 
 ### Utilities
 

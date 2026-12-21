@@ -11,10 +11,10 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 14* | Number of periods (`N`) for the lookback evaluation.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 14* | Number of periods (`N`) for the lookback evaluation.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -38,13 +38,13 @@ ADXResults[ADXResult]
 
 ### ADXResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `pdi` | float, Optional | Plus Directional Index (+DI)
-| `mdi` | float, Optional | Minus Directional Index (-DI)
-| `adx` | float, Optional | Average Directional Index (ADX)
-| `adxr` | float, Optional | Average Directional Index Rating (ADXR)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `pdi` | float, Optional | Plus Directional Index (+DI) |
+| `mdi` | float, Optional | Minus Directional Index (-DI) |
+| `adx` | float, Optional | Average Directional Index (ADX) |
+| `adxr` | float, Optional | Average Directional Index Rating (ADXR) |
 
 ### Utilities
 

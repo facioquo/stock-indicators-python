@@ -11,9 +11,9 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
 
 ## Historical quotes requirements
 
@@ -38,12 +38,12 @@ HTTrendlineResults[HTTrendlineResult]
 
 ### HTTrendlineResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `trendline` | float, Optional | HT Trendline
-| `dc_periods` | int, Optional | Dominant cycle periods (smoothed)
-| `smooth_price` | float, Optional | Weighted moving average of `(H+L)/2` price
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `trendline` | float, Optional | HT Trendline |
+| `dc_periods` | int, Optional | Dominant cycle periods (smoothed) |
+| `smooth_price` | float, Optional | Weighted moving average of `(H+L)/2` price |
 
 ### Utilities
 

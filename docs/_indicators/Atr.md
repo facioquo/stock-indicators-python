@@ -16,10 +16,10 @@ For raw True Range (TR) only, use:
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 14* | Number of periods (`N`) to consider.  Must be greater than 1.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 14* | Number of periods (`N`) to consider.  Must be greater than 1. |
 
 ### Historical quotes requirements
 
@@ -43,12 +43,12 @@ ATRResults[ATRResult]
 
 ### ATRResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `tr` | float, Optional  | True Range for current period
-| `atr` | float, Optional  | Average True Range
-| `atrp` | float, Optional  | Average True Range Percent is `(atr/Close Price)*100`.  This normalizes so it can be compared to other stocks.
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `tr` | float, Optional | True Range for current period |
+| `atr` | float, Optional | Average True Range |
+| `atrp` | float, Optional | Average True Range Percent is `(atr/Close Price)*100`.  This normalizes so it can be compared to other stocks. |
 
 ### Utilities
 

@@ -11,9 +11,9 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
 
 ### Historical quotes requirements
 
@@ -34,14 +34,14 @@ HeikinAshiResults[HeikinAshiResult]
 
 ### HeikinAshiResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `open` | Decimal | Modified open price
-| `high` | Decimal | Modified high price
-| `low` | Decimal | Modified low price
-| `close` | Decimal | Modified close price
-| `volume` | Decimal | Volume (same as `quotes`)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `open` | Decimal | Modified open price |
+| `high` | Decimal | Modified high price |
+| `low` | Decimal | Modified low price |
+| `close` | Decimal | Modified close price |
+| `volume` | Decimal | Volume (same as `quotes`) |
 
 ### Utilities
 

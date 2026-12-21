@@ -13,11 +13,11 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `start` | datetime, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided.
-| `year`, `month`, `day`, `hour`, `minute`| int, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `start` | datetime, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided. |
+| `year`, `month`, `day`, `hour`, `minute` | int, Optional | The anchor date used to start the VWAP accumulation.  The earliest date in `quotes` is used when not provided. |
 
 ### Historical quotes requirements
 
@@ -40,10 +40,10 @@ VWAPResults[VWAPResult]
 
 ### VWAPResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `vwap` | float, Optional | Volume Weighted Average Price
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `vwap` | float, Optional | Volume Weighted Average Price |
 
 ### Utilities
 

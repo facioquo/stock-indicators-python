@@ -11,12 +11,12 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 22* | Number of periods (`N`) for the lookback evaluation.
-| `multiplier` | float, *default 3.0* | Multiplier number must be a positive value.
-| `chandelier_type` | ChandelierType, *default ChandelierType.LONG* | Direction of exit.  See [ChandelierType options](#chandeliertype-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 22* | Number of periods (`N`) for the lookback evaluation. |
+| `multiplier` | float, *default 3.0* | Multiplier number must be a positive value. |
+| `chandelier_type` | ChandelierType, *default ChandelierType.LONG* | Direction of exit.  See [ChandelierType options](#chandeliertype-options) below. |
 
 ### Historical quotes requirements
 
@@ -30,10 +30,10 @@ You must have at least `N+1` periods of `quotes` to cover the warmup periods.
 from stock_indicators.indicators.common.enums import ChandelierType
 ```
 
-| type | description
-|-- |--
-| `LONG` | Intended as stop loss value for long positions. (default)
-| `SHORT` | Intended as stop loss value for short positions.
+| type | description |
+| -- | -- |
+| `LONG` | Intended as stop loss value for long positions. (default) |
+| `SHORT` | Intended as stop loss value for short positions. |
 
 ## Return
 
@@ -49,10 +49,10 @@ ChandelierResults[ChandelierResult]
 
 ### ChandelierResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `chandelier_exit` | float, Optional | Exit line
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `chandelier_exit` | float, Optional | Exit line |
 
 ### Utilities
 

@@ -11,10 +11,10 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) in the moving average.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int | Number of periods (`N`) in the moving average.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -36,11 +36,11 @@ DPOResults[DPOResult]
 
 ### DPOResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `sma` | float, Optional | Simple moving average offset by `N/2+1` periods
-| `dpo` | float, Optional | Detrended Price Oscillator (DPO)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `sma` | float, Optional | Simple moving average offset by `N/2+1` periods |
+| `dpo` | float, Optional | Detrended Price Oscillator (DPO) |
 
 ### Utilities
 

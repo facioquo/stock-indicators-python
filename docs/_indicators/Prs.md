@@ -11,12 +11,12 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `eval_history` | Iterable[Quote] | Historical quotes for evaluation.  You must have the same number of periods as `base_history`. <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `base_history` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes).
-| `lookback_periods` | int, Optional | Number of periods (`N`) to lookback to compute % difference.  Must be greater than 0 if specified or `None`.
-| `sma_periods` | int, Optional | Number of periods (`S`) in the SMA lookback period for `prs`.  Must be greater than 0.
+| name | type | notes |
+| -- | -- | -- |
+| `eval_history` | Iterable[Quote] | Historical quotes for evaluation.  You must have the same number of periods as `base_history`. <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `base_history` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). |
+| `lookback_periods` | int, Optional | Number of periods (`N`) to lookback to compute % difference.  Must be greater than 0 if specified or `None`. |
+| `sma_periods` | int, Optional | Number of periods (`S`) in the SMA lookback period for `prs`.  Must be greater than 0. |
 
 ### Historical quotes requirements
 
@@ -38,12 +38,12 @@ PRSResults[PRSResult]
 
 ### PRSResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `prs` | float, Optional | Price Relative Strength compares `eval_history` to `base_history`
-| `prs_sma` | float, Optional | Moving Average (SMA) of PRS over `S` periods
-| `prs_percent` | float, Optional | Percent change difference between `eval_history` and `base_history` over `N` periods
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `prs` | float, Optional | Price Relative Strength compares `eval_history` to `base_history` |
+| `prs_sma` | float, Optional | Moving Average (SMA) of PRS over `S` periods |
+| `prs_percent` | float, Optional | Percent change difference between `eval_history` and `base_history` over `N` periods |
 
 ### Utilities
 

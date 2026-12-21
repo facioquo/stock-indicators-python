@@ -11,12 +11,12 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `er_periods` | int, *default 10* | Number of Efficiency Ratio (volatility) periods (`E`).  Must be greater than 0.
-| `fast_periods` | int, *default 2* | Number of Fast EMA periods.  Must be greater than 0.
-| `slow_periods` | int, *default 30* | Number of Slow EMA periods.  Must be greater than `fast_periods`.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `er_periods` | int, *default 10* | Number of Efficiency Ratio (volatility) periods (`E`).  Must be greater than 0. |
+| `fast_periods` | int, *default 2* | Number of Fast EMA periods.  Must be greater than 0. |
+| `slow_periods` | int, *default 30* | Number of Slow EMA periods.  Must be greater than `fast_periods`. |
 
 ### Historical quotes requirements
 
@@ -40,11 +40,11 @@ KAMAResults[KAMAResult]
 
 ### KAMAResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `efficiency_ratio`   | float, Optional | Efficiency Ratio is the fractal efficiency of price changes
-| `kama` | float, Optional | Kaufman's adaptive moving average
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `efficiency_ratio` | float, Optional | Efficiency Ratio is the fractal efficiency of price changes |
+| `kama` | float, Optional | Kaufman's adaptive moving average |
 
 More about Efficiency Ratio(ER): ER fluctuates between 0 and 1, but these extremes are the exception, not the norm. ER would be 1 if prices moved up or down consistently over the `er_periods` periods. ER would be zero if prices are unchanged over the `er_periods` periods.
 

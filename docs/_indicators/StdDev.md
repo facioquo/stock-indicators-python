@@ -12,11 +12,11 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int | Number of periods (`N`) in the lookback period.  Must be greater than 1 to calculate; however we suggest a larger period for statistically appropriate sample size.
-| `sma_periods` | int, Optional | Number of periods in the moving average of `Stdev`.  Must be greater than 0, if specified.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int | Number of periods (`N`) in the lookback period.  Must be greater than 1 to calculate; however we suggest a larger period for statistically appropriate sample size. |
+| `sma_periods` | int, Optional | Number of periods in the moving average of `Stdev`.  Must be greater than 0, if specified. |
 
 ### Historical quotes requirements
 
@@ -38,13 +38,13 @@ StdevResults[StdevResult]
 
 ### StdevResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `stdev` | float, Optional | Standard Deviation of Close price over `N` lookback periods
-| `mean` | float, Optional | Mean value of Close price over `N` lookback periods
-| `z_score` | float, Optional | Z-Score of current Close price (number of standard deviations from mean)
-| `stdev_sma` | float, Optional | Moving average (SMA) of STDDEV based on `sma_periods` periods, if specified
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `stdev` | float, Optional | Standard Deviation of Close price over `N` lookback periods |
+| `mean` | float, Optional | Mean value of Close price over `N` lookback periods |
+| `z_score` | float, Optional | Z-Score of current Close price (number of standard deviations from mean) |
+| `stdev_sma` | float, Optional | Moving average (SMA) of STDDEV based on `sma_periods` periods, if specified |
 
 ### Utilities
 

@@ -12,13 +12,13 @@ layout: indicator
 ## Parameters
 
 <!-- markdownlint-disable MD051 -- #candlepart-options resolves via Jekyll {% include candlepart-options.md %} below -->
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `fast_periods` | int, *default 12* | Number of periods (`F`) for the faster moving average.  Must be greater than 0.
-| `slow_periods` | int, *default 26* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`.
-| `signal_periods` | int, *default 9* | Number of periods (`P`) for the moving average of MACD.  Must be greater than or equal to 0.
-| `candle_part` | CandlePart, *default CandlePart.CLOSE* | Specify candle part to evaluate.  See [CandlePart options](#candlepart-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `fast_periods` | int, *default 12* | Number of periods (`F`) for the faster moving average.  Must be greater than 0. |
+| `slow_periods` | int, *default 26* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`. |
+| `signal_periods` | int, *default 9* | Number of periods (`P`) for the moving average of MACD.  Must be greater than or equal to 0. |
+| `candle_part` | CandlePart, *default CandlePart.CLOSE* | Specify candle part to evaluate.  See [CandlePart options](#candlepart-options) below. |
 <!-- markdownlint-enable MD051 -->
 
 ### Historical quotes requirements
@@ -45,14 +45,14 @@ MACDResults[MACDResult]
 
 ### MACDResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `macd` | float, Optional | The MACD line is the difference between slow and fast moving averages (`macd = fast_ema - slow_ema`)
-| `signal` | float, Optional | Moving average of the `macd` line
-| `histogram` | float, Optional | Gap between of the `macd` and `signal` line
-| `fast_ema` | float, Optional | Fast Exponential Moving Average
-| `slow_ema` | float, Optional | Slow Exponential Moving Average
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `macd` | float, Optional | The MACD line is the difference between slow and fast moving averages (`macd = fast_ema - slow_ema`) |
+| `signal` | float, Optional | Moving average of the `macd` line |
+| `histogram` | float, Optional | Gap between of the `macd` and `signal` line |
+| `fast_ema` | float, Optional | Fast Exponential Moving Average |
+| `slow_ema` | float, Optional | Slow Exponential Moving Average |
 
 ### Utilities
 

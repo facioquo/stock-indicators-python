@@ -12,10 +12,10 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 100* | Number of periods (`N`) in the Hurst Analysis.  Must be greater than 20.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 100* | Number of periods (`N`) in the Hurst Analysis.  Must be greater than 20. |
 
 ### Historical quotes requirements
 
@@ -37,10 +37,10 @@ HurstResults[HurstResult]
 
 ### HurstResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `hurst_exponent` | float, Optional | Hurst Exponent (`H`)
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `hurst_exponent` | float, Optional | Hurst Exponent (`H`) |
 
 ### Utilities
 

@@ -11,12 +11,12 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `fast_periods` | int, *default 12* | Number of periods (`F`) for the faster moving average.  Must be greater than 0.
-| `slow_periods` | int, *default 26* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`.
-| `signal_periods` | int, *default 9* | Number of periods (`P`) for the moving average of PVO.  Must be greater than or equal to 0.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `fast_periods` | int, *default 12* | Number of periods (`F`) for the faster moving average.  Must be greater than 0. |
+| `slow_periods` | int, *default 26* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`. |
+| `signal_periods` | int, *default 9* | Number of periods (`P`) for the moving average of PVO.  Must be greater than or equal to 0. |
 
 ### Historical quotes requirements
 
@@ -40,12 +40,12 @@ PVOResults[PVOResult]
 
 ### PVOResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `pvo` | float, Optional | Normalized difference between two Volume moving averages
-| `signal` | float, Optional | Moving average of the `pvo` line
-| `histogram` | float, Optional | Gap between of the `pvo` and `signal` line
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `pvo` | float, Optional | Normalized difference between two Volume moving averages |
+| `signal` | float, Optional | Moving average of the `pvo` line |
+| `histogram` | float, Optional | Gap between of the `pvo` and `signal` line |
 
 ### Utilities
 

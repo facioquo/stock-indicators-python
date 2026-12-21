@@ -12,15 +12,15 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `lookback_periods` | int, *default 14* | Lookback period (`N`) for the oscillator (%K).  Must be greater than 0.
-| `signal_periods` | int, *default 3* | Smoothing period for the signal (%D).  Must be greater than 0.
-| `smooth_periods` | int, *default 3* | Smoothing period (`S`) for the Oscillator (%K).  "Slow" stochastic uses 3, "Fast" stochastic uses 1.  Must be greater than 0.
-| `k_factor` | int, *default 3* | Weight of %K in the %J calculation.  Must be greater than 0.
-| `d_factor` | int, *default 2* | Weight of %D in the %J calculation.  Must be greater than 0.
-| `ma_type` | MAType, *default MAType.SMA* | Type of moving average (SMA or SMMA) used for smoothing.  See [MAType options](#matype-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `lookback_periods` | int, *default 14* | Lookback period (`N`) for the oscillator (%K).  Must be greater than 0. |
+| `signal_periods` | int, *default 3* | Smoothing period for the signal (%D).  Must be greater than 0. |
+| `smooth_periods` | int, *default 3* | Smoothing period (`S`) for the Oscillator (%K).  "Slow" stochastic uses 3, "Fast" stochastic uses 1.  Must be greater than 0. |
+| `k_factor` | int, *default 3* | Weight of %K in the %J calculation.  Must be greater than 0. |
+| `d_factor` | int, *default 2* | Weight of %D in the %J calculation.  Must be greater than 0. |
+| `ma_type` | MAType, *default MAType.SMA* | Type of moving average (SMA or SMMA) used for smoothing.  See [MAType options](#matype-options) below. |
 
 ### Historical quotes requirements
 
@@ -34,10 +34,10 @@ You must have at least `N+S` periods of `quotes` to cover the warmup periods.
 from stock_indicators.indicators.common.enums import MAType
 ```
 
-| type | description
-|-- |--
-| `MAType.SMA` | [Simple Moving Average]({{site.baseurl}}/indicators/Sma#content) (default)
-| `MAType.SMMA` | [Smoothed Moving Average]({{site.baseurl}}/indicators/Smma#content)
+| type | description |
+| -- | -- |
+| `MAType.SMA` | [Simple Moving Average]({{site.baseurl}}/indicators/Sma#content) (default) |
+| `MAType.SMMA` | [Smoothed Moving Average]({{site.baseurl}}/indicators/Smma#content) |
 
 ## Returns
 
@@ -55,12 +55,12 @@ StochResults[StochResult]
 
 ### StochResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `oscillator` or `k` | float, Optional | %K Oscillator over prior `N` lookback periods
-| `signal` or `d` | float, Optional | %D Simple moving average of Oscillator
-| `percent_j` or `j` | float, Optional | %J is the weighted divergence of %K and %D: `%J=kFactor×%K-dFactor×%D`
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `oscillator` or `k` | float, Optional | %K Oscillator over prior `N` lookback periods |
+| `signal` or `d` | float, Optional | %D Simple moving average of Oscillator |
+| `percent_j` or `j` | float, Optional | %J is the weighted divergence of %K and %D: `%J=kFactor×%K-dFactor×%D` |
 
 Note: aliases of `k`, `d`, and `j` are also provided.  They can be used interchangeably with the standard outputs.
 

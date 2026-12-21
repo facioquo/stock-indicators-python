@@ -15,11 +15,11 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `window_span` | int, *default 2* | Evaluation window span width (`S`).  Must be at least 2.
-| `end_type` | EndType | Determines whether `close` or `high/low` are used to find end points.  See [EndType options](#endtype-options) below.  Default is `EndType.HIGH_LOW`.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `window_span` | int, *default 2* | Evaluation window span width (`S`).  Must be at least 2. |
+| `end_type` | EndType | Determines whether `close` or `high/low` are used to find end points.  See [EndType options](#endtype-options) below.  Default is `EndType.HIGH_LOW`. |
 
 The total evaluation window size is `2×S+1`, representing `±S` from the evaluation date.
 
@@ -35,10 +35,10 @@ You must have at least `2×S+1` periods of `quotes` to cover the warmup periods;
 from stock_indicators.indicators.common.enums import EndType
 ```
 
-| type | description
-|-- |--
-| `CLOSE` | Chevron point identified from `close` price
-| `HIGH_LOW` | Chevron point identified from `high` and `low` price (default)
+| type | description |
+| -- | -- |
+| `CLOSE` | Chevron point identified from `close` price |
+| `HIGH_LOW` | Chevron point identified from `high` and `low` price (default) |
 
 ## Returns
 
@@ -56,11 +56,11 @@ FractalResults[FractalResult]
 
 ### FractalResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `fractal_bear` | Decimal, Optional | Value indicates a **high** point; otherwise `None` is returned.
-| `fractal_bull` | Decimal, Optional | Value indicates a **low** point; otherwise `None` is returned.
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `fractal_bear` | Decimal, Optional | Value indicates a **high** point; otherwise `None` is returned. |
+| `fractal_bull` | Decimal, Optional | Value indicates a **low** point; otherwise `None` is returned. |
 
 ### Utilities
 

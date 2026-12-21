@@ -11,11 +11,11 @@ layout: indicator
 
 ## Parameters
 
-| name | type | notes
-| -- |-- |--
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span>
-| `window_size` | PeriodSize | Size of the lookback window. See [PeriodSize options](#periodsize-options-for-window_size) below.
-| `point_type` | PivotPointType, *default PivotPointType.STANDARD* | Type of Pivot Point. See [PivotPointType options](#pivotpointtype-options) below.
+| name | type | notes |
+| -- | -- | -- |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `window_size` | PeriodSize | Size of the lookback window. See [PeriodSize options](#periodsize-options-for-window_size) below. |
+| `point_type` | PivotPointType, *default PivotPointType.STANDARD* | Type of Pivot Point. See [PivotPointType options](#pivotpointtype-options) below. |
 
 ### Historical quotes requirements
 
@@ -29,12 +29,12 @@ You must have at least `2` windows of `quotes` to cover the warmup periods.  For
 from stock_indicators.indicators.common.enums import PeriodSize
 ```
 
-| type | description
-|-- |--
-| `PeriodSize.MONTH` | Use the prior month's data to calculate current month's Pivot Points
-| `PeriodSize.WEEK` | [..] weekly
-| `PeriodSize.DAY` | [..] daily.  Commonly used for intraday data.
-| `PeriodSize.ONEHOUR` | [..] hourly
+| type | description |
+| -- | -- |
+| `PeriodSize.MONTH` | Use the prior month's data to calculate current month's Pivot Points |
+| `PeriodSize.WEEK` | [..] weekly |
+| `PeriodSize.DAY` | [..] daily.  Commonly used for intraday data. |
+| `PeriodSize.ONEHOUR` | [..] hourly |
 
 ### PivotPointType options
 
@@ -42,13 +42,13 @@ from stock_indicators.indicators.common.enums import PeriodSize
 from stock_indicators.indicators.common.enums import PivotPointType
 ```
 
-| type | description
-|-- |--
-| `PivotPointType.STANDARD` | Floor Trading (default)
-| `PivotPointType.CAMARILLA` | Camarilla
-| `PivotPointType.DEMARK` | Demark
-| `PivotPointType.FIBONACCI` | Fibonacci
-| `PivotPointType.WOODIE` | Woodie
+| type | description |
+| -- | -- |
+| `PivotPointType.STANDARD` | Floor Trading (default) |
+| `PivotPointType.CAMARILLA` | Camarilla |
+| `PivotPointType.DEMARK` | Demark |
+| `PivotPointType.FIBONACCI` | Fibonacci |
+| `PivotPointType.WOODIE` | Woodie |
 
 ## Return
 
@@ -68,16 +68,16 @@ PivotPointsResults[PivotPointsResult]
 
 ### PivotPointsResult
 
-| name | type | notes
-| -- |-- |--
-| `date` | datetime | Date
-| `r3` | Decimal, Optional | Resistance level 3
-| `r2` | Decimal, Optional | Resistance level 2
-| `r1` | Decimal, Optional | Resistance level 1
-| `pp` | Decimal, Optional | Pivot Point
-| `s1` | Decimal, Optional | Support level 1
-| `s2` | Decimal, Optional | Support level 2
-| `s3` | Decimal, Optional | Support level 3
+| name | type | notes |
+| -- | -- | -- |
+| `date` | datetime | Date |
+| `r3` | Decimal, Optional | Resistance level 3 |
+| `r2` | Decimal, Optional | Resistance level 2 |
+| `r1` | Decimal, Optional | Resistance level 1 |
+| `pp` | Decimal, Optional | Pivot Point |
+| `s1` | Decimal, Optional | Support level 1 |
+| `s2` | Decimal, Optional | Support level 2 |
+| `s3` | Decimal, Optional | Support level 3 |
 
 ### Utilities
 
