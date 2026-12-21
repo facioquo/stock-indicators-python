@@ -5,15 +5,14 @@ type: moving-average
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_kama**(*quotes, er_periods=10, fast_periods=2, slow_periods=30*)</span>
+> **get_kama**(*quotes, er_periods=10, fast_periods=2, slow_periods=30*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `er_periods` | int, *default 10* | Number of Efficiency Ratio (volatility) periods (`E`).  Must be greater than 0. |
 | `fast_periods` | int, *default 2* | Number of Fast EMA periods.  Must be greater than 0. |
 | `slow_periods` | int, *default 30* | Number of Slow EMA periods.  Must be greater than `fast_periods`. |

@@ -3,5 +3,8 @@ layout: base
 ---
 
 {% include cyclotron.html %}
+{% capture title_heading %}# {{ page.title }}{% endcapture %}
+{{ title_heading | markdownify }}
+
 {{ content }}
 {% include footer.html %}

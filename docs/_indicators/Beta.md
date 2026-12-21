@@ -6,15 +6,14 @@ type: numerical-analysis
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_beta**(*eval_history, market_quotes, lookback_periods, beta_type=BetaType.STANDARD*)</span>
+> **get_beta**(*eval_history, market_quotes, lookback_periods, beta_type=BetaType.STANDARD*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `eval_history` | Iterable[Quote] | Historical [evaluation stock] Quotes data should be at any consistent frequency (day, hour, minute, etc). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `eval_history` | Iterable[Quote] | Historical [evaluation stock] Quotes data should be at any consistent frequency (day, hour, minute, etc). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `market_history` | Iterable[Quote] | Historical [market] Quotes data should be at any consistent frequency (day, hour, minute, etc).  This `market` quotes will be used to establish the baseline. |
 | `lookback_periods` | int | Number of periods (`N`) in the lookback period.  Must be greater than 0 to calculate; however we suggest a larger period for statistically appropriate sample size and especially when using Beta +/-. |
 | `beta_type` | BetaType, *default BetaType.STANDARD* | Type of Beta to calculate.  See [BetaType options](#betatype-options) below. |
@@ -57,7 +56,7 @@ BetaResults[BetaResult]
 | `beta_up` | float, Optional | Beta+ (Up Beta) |
 | `beta_down` | float, Optional | Beta- (Down Beta) |
 | `ratio` | float, Optional | Beta ratio is `beta_up/beta_down` |
-| `convexity` | float, Optional | Beta convexity is <code>(beta_up-beta_down)<sup>2</sup></code> |
+| `convexity` | float, Optional | Beta convexity is `(beta_up-beta_down)²` |
 | `returns_eval` | float, Optional | Returns of evaluated quotes (`R`) |
 | `returns_mrkt` | float, Optional | Returns of market quotes (`Rm`) |
 

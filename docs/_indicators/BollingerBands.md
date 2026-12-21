@@ -5,15 +5,14 @@ type: price-channel
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_bollinger_bands**(*quotes, lookback_periods=20, standard_deviations=2*)</span>
+> **get_bollinger_bands**(*quotes, lookback_periods=20, standard_deviations=2*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `lookback_periods` | int, *default 20* | Number of periods (`N`) for the center line moving average.  Must be greater than 1 to calculate; however we suggest a larger period for statistically appropriate sample size. |
 | `standard_deviations` | int, *default 2* | Width of bands.  Standard deviations (`D`) from the moving average.  Must be greater than 0. |
 

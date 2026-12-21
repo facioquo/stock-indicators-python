@@ -6,15 +6,14 @@ type: price-characteristic
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_roc**(*quotes, lookback_periods, sma_periods=None*)</span>
+> **get_roc**(*quotes, lookback_periods, sma_periods=None*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `lookback_periods` | int | Number of periods (`N`) to go back.  Must be greater than 0. |
 | `sma_periods` | int, Optional | Number of periods in the moving average of ROC.  Must be greater than 0, if specified. |
 
@@ -66,26 +65,27 @@ quotes = get_historical_quotes("SPY")
 results = indicators.get_roc(quotes, 20)
 ```
 
-# ROC with Bands
+## ROC with Bands
 
-><span class="indicator-syntax">**get_roc_with_band**(*quotes, lookback_periods, ema_periods, std_dev_periods*)</span>
+> **get_roc_with_band**(*quotes, lookback_periods, ema_periods, std_dev_periods*)
+{: .indicator-syntax}
 
-## Parameters with Bands
+### Parameters with Bands
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `lookback_periods` | int | Number of periods (`N`) to go back.  Must be greater than 0.  Typical values range from 10-20. |
 | `ema_periods` | int | Number of periods for the ROC EMA line.  Must be greater than 0.  Standard is 3. |
 | `std_dev_periods` | int | Number of periods the standard deviation for upper/lower band lines.  Must be greater than 0 and not more than `lookback_periods`.  Standard is to use same value as `lookback_periods`. |
 
-## Returns with Bands
+### Returns with Bands
 
 ```python
 ROCWBResults[ROCWBResult]
 ```
 
-### ROCWBResult
+#### ROCWBResult
 
 | name | type | notes |
 | -- | -- | -- |

@@ -5,15 +5,14 @@ type: price-pattern
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_pivots**(*quotes, left_span=2, right_span=2, max_trend_periods=20, end_type=EndType.HIGH_LOW*)</span>
+> **get_pivots**(*quotes, left_span=2, right_span=2, max_trend_periods=20, end_type=EndType.HIGH_LOW*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `left_span` | int, *default 2* | Left evaluation window span width (`L`).  Must be at least 2. |
 | `right_span` | int, *default 2* | Right evaluation window span width (`R`).  Must be at least 2. |
 | `max_trend_periods` | int, *default 20* | Number of periods (`N`) in evaluation window.  Must be greater than `leftSpan`. |

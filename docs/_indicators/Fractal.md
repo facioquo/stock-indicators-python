@@ -5,9 +5,8 @@ type: price-pattern
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_fractal**(*quotes, window_span=2, end_type = EndType.HIGH_LOW*)</span>
+> **get_fractal**(*quotes, window_span=2, end_type = EndType.HIGH_LOW*)
+{: .indicator-syntax}
 
 ## More overloaded interfaces
 
@@ -17,7 +16,7 @@ layout: indicator
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `window_span` | int, *default 2* | Evaluation window span width (`S`).  Must be at least 2. |
 | `end_type` | EndType | Determines whether `close` or `high/low` are used to find end points.  See [EndType options](#endtype-options) below.  Default is `EndType.HIGH_LOW`. |
 

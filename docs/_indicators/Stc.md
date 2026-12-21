@@ -5,15 +5,14 @@ type: oscillator
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_stc**(*quotes, cycle_periods=10, fast_periods=23, slow_periods=50*)</span>
+> **get_stc**(*quotes, cycle_periods=10, fast_periods=23, slow_periods=50*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `cycle_periods` | int, *default 10* | Number of periods (`C`) for the Trend Cycle.  Must be greater than or equal to 0. |
 | `fast_periods` | int, *default 23* | Number of periods (`F`) for the faster moving average.  Must be greater than 0. |
 | `slow_periods` | int, *default 50* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`. |

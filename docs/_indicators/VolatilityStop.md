@@ -5,15 +5,14 @@ type: stop-and-reverse
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_volatility_stop**(*quotes, lookback_periods=7, multiplier=3*)</span>
+> **get_volatility_stop**(*quotes, lookback_periods=7, multiplier=3*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `lookback_periods` | int, *default 7* | Number of periods (`N`) ATR lookback window.  Must be greater than 1. |
 | `multiplier` | float, *default 3* | ATR multiplier for the offset.  Must be greater than 0. |
 

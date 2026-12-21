@@ -5,17 +5,17 @@ type: price-trend
 layout: indicator
 ---
 
-# {{ page.title }}
+> **get_gator**(*quotes: Iterable[Quote]*)
+{: .indicator-syntax}
 
-><span class="indicator-syntax">**get_gator**(*quotes: Iterable[Quote]*)</span>
-
-><span class="indicator-syntax">**get_gator**(*quotes: Iterable[AlligatorResult]*)</span>
+> **get_gator**(*quotes: Iterable[AlligatorResult]*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] or Iterable[AlligatorResult] | Iterable of the [Quote]({{site.baseurl}}/guide/#historical-quotes) or [Alligator Result](../Alligator#content). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] or Iterable[AlligatorResult] | Iterable of the [Quote]({{site.baseurl}}/guide/#historical-quotes) or [Alligator Result](../Alligator#content). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 
 ## Historical quotes requirements
 

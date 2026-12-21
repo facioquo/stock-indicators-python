@@ -1,0 +1,15 @@
+# zizmor configuration — https://docs.zizmor.sh/configuration/
+# Copy to .github/zizmor.yml alongside the actions.yml workflow. Use this one
+# name: zizmor also reads a root zizmor.yml, and two copies drift apart.
+#
+# Required, not optional, when the repository pins actions to major version
+# tags: zizmor's default unpinned-uses policy demands a hash pin, so without
+# this file every `uses: actions/checkout@v7` in the repository fails the scan.
+#
+# Delete this file instead if the repository pins to commit SHAs — then the
+# stricter default is the policy you want.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "*": ref-pin

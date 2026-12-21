@@ -5,15 +5,14 @@ type: volume-based
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_pvo**(*quotes, fast_periods=12, slow_periods=26, signal_periods=9*)</span>
+> **get_pvo**(*quotes, fast_periods=12, slow_periods=26, signal_periods=9*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `fast_periods` | int, *default 12* | Number of periods (`F`) for the faster moving average.  Must be greater than 0. |
 | `slow_periods` | int, *default 26* | Number of periods (`S`) for the slower moving average.  Must be greater than `fast_periods`. |
 | `signal_periods` | int, *default 9* | Number of periods (`P`) for the moving average of PVO.  Must be greater than or equal to 0. |

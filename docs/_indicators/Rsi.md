@@ -5,15 +5,14 @@ type: oscillator
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_rsi**(*quotes, lookback_periods=14*)</span>
+> **get_rsi**(*quotes, lookback_periods=14*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `lookback_periods` | int, *default 14* | Number of periods (`N`) in the lookback period.  Must be greater than 0. |
 
 ### Historical quotes requirements

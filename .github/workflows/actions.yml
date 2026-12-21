@@ -1,0 +1,81 @@
+# Actions Workflow
+# Lints the repository's own workflow files.
+# Runs on: pushes and pull requests that modify workflow files.
+
+name: Actions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/**
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - .github/workflows/**
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # One job: both tools are seconds long, so splitting them would double
+  # runner startup for no wall-clock gain.
+  #
+  # DO NOT make this a required check in a ruleset. The paths: filters above
+  # mean it does not run on a pull request that touches no workflow file, and
+  # GitHub reports a filtered-out workflow as pending rather than passing —
+  # a required check here would block every such pull request forever.
+  lint:
+    # Drafts skip; `ready_for_review` above runs it once the pull request is finished.
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          # Required by zizmor's artipacked audit; harmless without it.
+          persist-credentials: false
+
+      - name: Lint workflows
+        uses: raven-actions/actionlint@v2
+
+      # The zizmor step is optional. Add .github/zizmor.yml with it when the
+      # repository pins actions to major tags: zizmor's default policy fails
+      # every major-tag `uses:` above.
+      #
+      # zizmor-action v0.7.0 and later installs a hash-verified wheel instead
+      # of running a container, so it works on ubuntu-slim. With `version` left
+      # at its default, the action's own lock file picks the zizmor release,
+      # so Dependabot moves zizmor when it moves this pin.
+      #
+      # !cancelled() so an actionlint failure still reports the security
+      # findings, instead of hiding them until the next push.
+      #
+      # online-audits: false keeps the check deterministic. It turns off the
+      # four audits that read live upstream state (known-vulnerable-actions,
+      # impostor-commit, ref-confusion, stale-action-refs), any of which can
+      # turn a green pull request red with no change to its diff. Pair this
+      # job with a dependabot.yml (github-actions ecosystem), the org
+      # standard: it moves pins forward on a schedule the repository sets,
+      # but it does not flag a vulnerable pin. The other three audits have
+      # no CI replacement; see the skill's workflow-validation reference.
+      #
+      # advanced-security: false reports findings as annotations rather than
+      # uploading SARIF, which a private repository can read only with a paid
+      # Advanced Security license.
+      - name: Security scan workflows
+        if: ${{ !cancelled() }}
+        uses: zizmorcore/zizmor-action@v0.9.2
+        with:
+          inputs: .github/workflows
+          online-audits: false
+          min-severity: medium
+          advanced-security: false
+          annotations: true

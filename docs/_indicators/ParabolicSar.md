@@ -5,9 +5,8 @@ type: stop-and-reverse
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_parabolic_sar**(*quotes, acceleration_step=0.02, max_acceleration_factor=0.2*)</span>
+> **get_parabolic_sar**(*quotes, acceleration_step=0.02, max_acceleration_factor=0.2*)
+{: .indicator-syntax}
 
 ## More overloaded interfaces
 
@@ -17,7 +16,7 @@ layout: indicator
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `acceleration_step` | float, *default 0.02* | Incremental step size for the Acceleration Factor.  Must be greater than 0. |
 | `max_acceleration_factor` | float, *default 0.2* | Maximum factor limit.  Must be greater than `acceleration_step`. |
 | `initial_factor` | float | Initial Acceleration Factor.  Must be greater than 0 and not larger than `max_acceleration_factor`.  Default is `acceleration_step`. |

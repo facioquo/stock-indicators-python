@@ -5,15 +5,14 @@ type: price-transform
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_renko**(*quotes, brick_size, end_type=EndType.CLOSE*)</span>
+> **get_renko**(*quotes, brick_size, end_type=EndType.CLOSE*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `brick_size` | float | Brick size.  Must be greater than 0. |
 | `end_type` | EndType, *default EndType.CLOSE* | See [EndType options](#endtype-options) below. |
 
@@ -84,7 +83,8 @@ results = indicators.get_renko(quotes, 2.5, EndType.CLOSE)
 
 ## ATR Variant
 
-><span class="indicator-syntax">**get_renko_atr**(*quotes, atr_periods, end_type=EndType.CLOSE*)</span>
+> **get_renko_atr**(*quotes, atr_periods, end_type=EndType.CLOSE*)
+{: .indicator-syntax}
 
 ### Parameters for ATR
 

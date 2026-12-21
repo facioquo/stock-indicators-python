@@ -5,15 +5,14 @@ type: oscillator
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_connors_rsi**(*quotes, rsi_periods=3, streak_periods=2, rank_periods=100*)</span>
+> **get_connors_rsi**(*quotes, rsi_periods=3, streak_periods=2, rank_periods=100*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `rsi_periods` | int, *default 3* | Lookback period (`R`) for the close price RSI.  Must be greater than 1. |
 | `streak_periods` | int, *default 2* | Lookback period (`S`) for the streak RSI.  Must be greater than 1. |
 | `rank_periods` | int, *default 100* | Lookback period (`P`) for the Percentile Rank.  Must be greater than 1. |

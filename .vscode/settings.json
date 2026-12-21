@@ -10,35 +10,22 @@
     "web_search"
   ],
   "github.copilot.chat.tools.memory.enabled": true,
-  "markdownlint.config": {
-    "default": true, // Enable all default rules
-    "MD013": false, // Disable line length checking entirely
-    "MD025": false, // Allow multiple top level headers in the same document
-    "MD033": { // Allow specific HTML elements
-      "allowed_elements": [
-        "details",
-        "summary",
-        "h1" // we use h1 as a Jekyll-y page title
-      ]
-    },
-    "MD041": false // Allow content before first heading
-  },
   "python.testing.pytestArgs": [
     "tests"
   ],
   "python.defaultInterpreterPath": ".venv/bin/python",
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
+  "[markdown]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
+    "files.trimTrailingWhitespace": true
+  },
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
       "source.organizeImports.ruff": "explicit",
       "source.fixAll.ruff": "explicit"
-    },
-    "[markdown]": {
-      "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
-      "files.trimTrailingWhitespace": true
     }
   }
 }

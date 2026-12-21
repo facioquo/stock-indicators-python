@@ -7,7 +7,7 @@ noindex: true
 sitemap: false
 ---
 
-# {{ page.title }} (Windows, Python 3.13)
+## {{ page.title }} (Windows, Python 3.13)
 
 These are the execution times for the indicators using two years of historical daily stock quotes (502 periods) with default or typical parameters on Windows.
 
@@ -18,7 +18,7 @@ CPU=13th Gen Intel(R) Core(TM) i9-13900H (20 cores)
 Python=CPython 3.13.11
 ```
 
-## Indicators and conversions
+### Indicators and conversions
 
 ```bash
 Name                                            Min (ms)  Max (ms)  Mean (ms)  StdDev  Median  IQR    OPS    Rounds
@@ -114,7 +114,7 @@ test_benchmark_converting_to_CsDecimal         6583.5905 7088.3011  6694.0890 22
 
 ---
 
-# {{ page.title }} for v1.3.0
+## {{ page.title }} for v1.3.0
 
 These are the execution times for the current indicators using two years of historical daily stock quotes (502 periods) with default or typical parameters.
 
@@ -124,7 +124,7 @@ Apple M1, 8 cores, MacBook Air (2020)
 .NET 8
 ```
 
-## Indicators
+### Indicators
 
 ```bash
 --------------------------------------------------------------------------------------- benchmark: 82 tests ----------------------------------------------------------------------------------------
@@ -221,7 +221,7 @@ Legend:
 
 ---
 
-# {{ page.title }} for v1.1.0
+## {{ page.title }} for v1.1.0
 
 These are the execution times for the current indicators using two years of historical daily stock quotes (502 periods) with default or typical parameters.
 
@@ -231,7 +231,7 @@ Apple M1, 8 cores, MacBook Air (2020)
 .NET 8
 ```
 
-## Indicators
+### Indicators
 
 ```bash
 ---------------------------------------------------------------------------------------- benchmark: 79 tests -----------------------------------------------------------------------------------------
@@ -325,7 +325,7 @@ Legend:
 
 ---
 
-# {{ page.title }} for v1.0.0
+## {{ page.title }} for v1.0.0
 
 These are the execution times for the current indicators using two years of historical daily stock quotes (502 periods) with default or typical parameters.
 
@@ -335,7 +335,7 @@ Apple M1, 8 cores, MacBook Air (2020)
 .NET 6
 ```
 
-## Indicators
+### Indicators
 
 ```bash
 ---------------------------------------------------------------------------------------- benchmark: 80 tests -----------------------------------------------------------------------------------------

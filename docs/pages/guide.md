@@ -6,8 +6,6 @@ relative_path: pages/guide.md
 layout: page
 ---
 
-# {{ page.title }}
-
 - [Installation and setup](#installation-and-setup)
 - [Prerequisite data](#prerequisite-data)
 - [Example usage](#example-usage)

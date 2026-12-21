@@ -5,15 +5,14 @@ type: oscillator
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_ultimate**(*quotes, short_periods=7, middle_periods=14, long_periods=28*)</span>
+> **get_ultimate**(*quotes, short_periods=7, middle_periods=14, long_periods=28*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `short_periods` | int, *default 7* | Number of periods (`S`) in the short lookback.  Must be greater than 0. |
 | `middle_periods` | int, *default 14* | Number of periods (`M`) in the middle lookback.  Must be greater than `S`. |
 | `long_periods` | int, *default 28* | Number of periods (`L`) in the long lookback.  Must be greater than `M`. |

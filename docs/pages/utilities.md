@@ -6,8 +6,6 @@ relative_path: pages/utilities.md
 layout: page
 ---
 
-# {{ page.title }}
-
 ## Utilities for indicator results
 
 ### Condense

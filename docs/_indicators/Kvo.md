@@ -5,15 +5,14 @@ type: volume-based
 layout: indicator
 ---
 
-# {{ page.title }}
-
-><span class="indicator-syntax">**get_kvo**(*quotes, fast_periods=34, slow_periods=55, signal_periods=13*)</span>
+> **get_kvo**(*quotes, fast_periods=34, slow_periods=55, signal_periods=13*)
+{: .indicator-syntax}
 
 ## Parameters
 
 | name | type | notes |
 | -- | -- | -- |
-| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br><span class='qna-dataframe'> • [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame</span> |
+| `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
 | `fast_periods` | int, *default 34* | Number of lookback periods (`F`) for the short-term EMA.  Must be greater than 2. |
 | `slow_periods` | int, *default 55* | Number of lookback periods (`L`) for the long-term EMA.  Must be greater than `F`. |
 | `signal_periods` | int, *default 13* | Number of lookback periods for the signal line.  Must be greater than 0. |
