@@ -14,7 +14,7 @@ layout: indicator
 | name | type | notes |
 | -- | -- | -- |
 | `quotes` | Iterable[Quote] | Iterable of the [Quote class]({{site.baseurl}}/guide/#historical-quotes) or [its sub-class]({{site.baseurl}}/guide/#using-custom-quote-classes). <br>*• [See here]({{site.baseurl}}/guide/#using-pandasdataframe) for usage with pandas.DataFrame*{: .qna-dataframe} |
-| `lookback_periods` | int, *default 100* | Number of periods (`N`) in the Hurst Analysis.  Must be greater than 20. |
+| `lookback_periods` | int, *default 100* | Number of periods (`N`) in the Hurst Analysis. Must be at least 20. |
 
 ### Historical quotes requirements
 
@@ -40,6 +40,7 @@ HurstResults[HurstResult]
 | -- | -- | -- |
 | `date` | datetime | Date |
 | `hurst_exponent` | float, Optional | Hurst Exponent (`H`) |
+| `hurst_exponent_al` | float, Optional | Hurst exponent with the Anis-Lloyd correction for small-sample bias |
 
 ### Utilities
 

@@ -45,6 +45,15 @@ class HurstResult(ResultBase):
     def hurst_exponent(self, value):
         self._csdata.HurstExponent = value
 
+    @property
+    def hurst_exponent_al(self) -> Optional[float]:
+        """Hurst exponent with the Anis-Lloyd bias correction."""
+        return self._csdata.HurstExponentAL
+
+    @hurst_exponent_al.setter
+    def hurst_exponent_al(self, value):
+        self._csdata.HurstExponentAL = value
+
 
 _T = TypeVar("_T", bound=HurstResult)
 
