@@ -1,4 +1,3 @@
-import locale
 from decimal import Decimal as PyDecimal
 
 import pytest
@@ -8,42 +7,16 @@ from stock_indicators._cstypes import Decimal as CsDecimalConverter
 from stock_indicators._cstypes.decimal import to_pydecimal
 
 
-def _uses_comma_decimal_separator() -> bool:
-    """Return True if the environment's decimal separator is a comma.
+@pytest.fixture(scope="module", autouse=True)
+def require_comma_decimal(setup_clr_culture):
+    """Check the decimal separator after the session applies LC_ALL."""
+    from System.Globalization import CultureInfo
 
-    Prefers .NET CultureInfo when pythonnet is available; otherwise, falls back to
-    Python's locale settings.
-    """
-    # First try .NET CurrentCulture
-    try:
-        # Importing clr is optional but helps ensure pythonnet is initialized
-        import clr  # type: ignore  # noqa: F401
-        from System.Globalization import CultureInfo  # type: ignore
-
-        return CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator == ","
-    except Exception:
-        pass
-
-    # Fallback: Python locale
-    try:
-        # Ensure locale is set to the user default; ignore failures
-        try:
-            locale.setlocale(locale.LC_ALL, "")
-        except Exception:
-            pass
-        return locale.localeconv().get("decimal_point", ".") == ","
-    except Exception:
-        return False
-
-
-uses_comma_decimal = _uses_comma_decimal_separator()
+    if CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator != ",":
+        pytest.skip("Localization tests require a comma decimal separator culture")
 
 
 @pytest.mark.localization
-@pytest.mark.skipif(
-    not uses_comma_decimal,
-    reason="Localization tests require a comma decimal separator culture (e.g., ru-RU)",
-)
 class TestLocale:
     """
     These tests are intended for environments where a comma is used as the decimal separator,
