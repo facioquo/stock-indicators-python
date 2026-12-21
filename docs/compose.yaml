@@ -1,0 +1,29 @@
+# Ruby for the docs site on Windows, matching the Ruby version CI uses.
+name: stock-indicators-python
+services:
+  docs:
+    build:
+      dockerfile_inline: |
+        FROM ruby:3.4
+        # Jekyll Minifier needs a JavaScript runtime for production builds.
+        COPY --from=node:26-slim /usr/local/bin/node /usr/local/bin/node
+    working_dir: /repo/docs
+    command:
+      - bash
+      - -c
+      - |
+        echo "Open http://localhost:4000/ when the server is ready"
+        exec env JEKYLL_ENV=docker bundle exec jekyll serve --config _config.yml,_config.docker.yml --livereload --force_polling
+    environment:
+      # Passed through only when the host sets it; an empty token is rejected.
+      JEKYLL_GITHUB_TOKEN:
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:35729:35729"
+    volumes:
+      - ..:/repo
+      # Linux gems live here, apart from any docs/vendor installed on the host
+      - gems:/usr/local/bundle
+
+volumes:
+  gems:

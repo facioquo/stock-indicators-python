@@ -32,12 +32,15 @@
     {
       "label": "Install: Python packages",
       "type": "shell",
-      "command": "python -m pip install -r requirements.txt && python -m pip install -r requirements-test.txt"
+      "command": "python -m ensurepip && python -m pip install -r requirements.txt && python -m pip install -r requirements-test.txt"
     },
     {
       "label": "Install: Ruby packages (docs)",
       "type": "shell",
       "command": "bundle install --jobs 4 && bundle clean --force",
+      "windows": {
+        "command": "docker compose run --rm docs bundle install --jobs 4 && docker compose run --rm docs bundle clean --force"
+      },
       "options": {
         "cwd": "${workspaceFolder}/docs",
         "env": {
@@ -49,12 +52,15 @@
     {
       "label": "Update: Python packages",
       "type": "shell",
-      "command": "python -m pip install -U -r requirements.txt && python -m pip install -U -r requirements-test.txt"
+      "command": "python -m ensurepip && python -m pip install -U -r requirements.txt && python -m pip install -U -r requirements-test.txt"
     },
     {
       "label": "Update: Ruby packages (docs)",
       "type": "shell",
-      "command": "bundle update --conservative && bundle clean --force",
+      "command": "bundle update --all --conservative && bundle clean --force",
+      "windows": {
+        "command": "docker compose run --rm docs bundle update --all --conservative && docker compose run --rm docs bundle clean --force"
+      },
       "options": {
         "cwd": "${workspaceFolder}/docs",
         "env": {
@@ -204,9 +210,20 @@
       "label": "Run: Doc Site with LiveReload",
       "type": "shell",
       "command": "bundle exec jekyll serve --livereload --open-url",
+      "windows": {
+        "command": "docker compose run --rm --service-ports docs"
+      },
       "dependsOn": "Install: Ruby packages (docs)",
       "dependsOrder": "sequence",
       "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Configuration file:",
+          "endsPattern": "Server running"
+        }
+      },
       "options": {
         "cwd": "${workspaceFolder}/docs",
         "env": {

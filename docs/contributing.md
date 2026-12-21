@@ -174,6 +174,10 @@ python -m pytest -m "performance"
 This site uses [Jekyll](https://jekyllrb.com) construction with Front Matter.  The documentation site is in the `docs` folder.  Build the site locally to test that it works properly.
 See [GitHub Pages documentation](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll) for initial setup instructions.
 
+On Windows, the `Install: Ruby packages (docs)` and `Run: Doc Site with LiveReload` VS Code tasks run Ruby in Docker, using `docs/compose.yaml`. Start Docker Desktop, run the LiveReload task, and open <http://localhost:4000>. The task installs the gems automatically.
+
+With a local Ruby installation, run these commands from docs.
+
 ```bash
 bundle install
 bundle exec jekyll serve
