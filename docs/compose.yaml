@@ -4,7 +4,7 @@ services:
   docs:
     build:
       dockerfile_inline: |
-        FROM ruby:3.3
+        FROM ruby:3.4
         # Jekyll Minifier needs a JavaScript runtime for production builds.
         COPY --from=node:26-slim /usr/local/bin/node /usr/local/bin/node
     working_dir: /repo/docs
