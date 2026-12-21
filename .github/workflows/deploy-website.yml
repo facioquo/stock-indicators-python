@@ -41,7 +41,7 @@ jobs:
 
       - name: Define tag
         id: tag
-        run: echo "version=$(date +'%Y.%m.%d')-${{ github.run_number }}" >> $GITHUB_OUTPUT
+        run: echo "version=$(date +'%Y.%m.%d')-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
 
       - name: Replace cache markers
         uses: jacobtomlinson/gha-find-replace@v3

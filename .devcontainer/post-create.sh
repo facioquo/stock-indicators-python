@@ -22,4 +22,7 @@ pip install -r requirements.txt
 echo "Installing test dependencies..."
 pip install -r requirements-test.txt
 
+# Install developer tools
+bash scripts/setup-tools.sh
+
 echo "✓ Dev container setup complete!"

@@ -66,15 +66,17 @@ jobs:
       - name: Publish test results
         run: |
           # Collect system info
-          echo "### Performance test results" > report.md
-          echo "" >> report.md
-          echo "**Package version:** ${{ steps.gitversion.outputs.fullSemVer }}" >> report.md
-          echo "" >> report.md
-          echo "**Test environment:**" >> report.md
-          echo "- OS: $(uname -s) $(uname -r)" >> report.md
-          echo "- CPU: $(cat /proc/cpuinfo | grep 'model name' | head -n1 | cut -d':' -f2 | xargs)" >> report.md
-          echo "- Memory: $(free -h | awk '/^Mem:/ {print $2}')" >> report.md
-          echo "" >> report.md
+          {
+            echo "### Performance test results"
+            echo ""
+            echo "**Package version:** ${{ steps.gitversion.outputs.fullSemVer }}"
+            echo ""
+            echo "**Test environment:**"
+            echo "- OS: $(uname -s) $(uname -r)"
+            echo "- CPU: $(cat /proc/cpuinfo | grep 'model name' | head -n1 | cut -d':' -f2 | xargs)"
+            echo "- Memory: $(free -h | awk '/^Mem:/ {print $2}')"
+            echo ""
+          } > report.md
 
           # Convert benchmark data to table
           python -c '
@@ -100,4 +102,4 @@ jobs:
           '
 
       - name: Publish benchmark results
-        run: cat report.md >> $GITHUB_STEP_SUMMARY
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
