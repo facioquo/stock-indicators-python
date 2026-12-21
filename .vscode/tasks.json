@@ -131,9 +131,9 @@
     },
     {
       "label": "Lint: Shell",
-      "detail": "Run ShellCheck (warning level and up) on every tracked shell script",
+      "detail": "Run ShellCheck on every tracked shell script",
       "type": "shell",
-      "command": "shellcheck -S warning $(git ls-files '*.sh')"
+      "command": "shellcheck -x -P SCRIPTDIR $(git ls-files '*.sh')"
     },
     {
       "label": "Lint: Typecheck",
