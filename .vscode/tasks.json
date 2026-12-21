@@ -188,6 +188,7 @@
     {
       "label": "Test: Localization",
       "type": "shell",
+      "options": { "env": { "LC_ALL": "fr_FR.UTF-8" } },
       "command": "python -m pytest -m localization -vr A"
     },
     // ===================================
