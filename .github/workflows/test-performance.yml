@@ -73,7 +73,7 @@ jobs:
             echo ""
             echo "**Test environment:**"
             echo "- OS: $(uname -s) $(uname -r)"
-            echo "- CPU: $(cat /proc/cpuinfo | grep 'model name' | head -n1 | cut -d':' -f2 | xargs)"
+            echo "- CPU: $(grep 'model name' /proc/cpuinfo | head -n1 | cut -d':' -f2 | xargs)"
             echo "- Memory: $(free -h | awk '/^Mem:/ {print $2}')"
             echo ""
           } > report.md
