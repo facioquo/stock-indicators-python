@@ -1,0 +1,19 @@
+# Ruby for the docs site on Windows, matching the Ruby version CI uses.
+name: stock-indicators-python
+services:
+  docs:
+    image: ruby:3.3
+    working_dir: /repo/docs
+    environment:
+      # Passed through only when the host sets it; an empty token is rejected.
+      JEKYLL_GITHUB_TOKEN:
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:35729:35729"
+    volumes:
+      - ..:/repo
+      # Linux gems live here, apart from any docs/vendor installed on the host
+      - gems:/usr/local/bundle
+
+volumes:
+  gems:

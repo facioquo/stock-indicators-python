@@ -51,6 +51,7 @@ exclude:
   [
     "*.lock",
     "*.yml",
+    "compose.yaml",
     "*.pptx",
     ".offline",
     "docs/README.md",
