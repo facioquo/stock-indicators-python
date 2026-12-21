@@ -16,8 +16,8 @@
 ## Do not report
 
 - Formatting and lint findings; CI enforces them.
-- That a change to `.github/zizmor.yml` or `.github/actionlint.yaml` does not trigger the workflow lint: only
-  workflow file changes trigger it, by design.
+- That a change to `.github/zizmor.yml` does not trigger the workflow lint: only workflow file changes trigger it, by design.
+- That linter installs are unpinned, by design: actionlint is built from `main`, not a pinned commit or `@latest`, and rebuilt on every setup.
 
 ## Org review preferences
 
