@@ -8,6 +8,12 @@ services:
         # Jekyll Minifier needs a JavaScript runtime for production builds.
         COPY --from=node:26-slim /usr/local/bin/node /usr/local/bin/node
     working_dir: /repo/docs
+    command:
+      - bash
+      - -c
+      - |
+        echo "Open http://localhost:4000/ when the server is ready"
+        exec env JEKYLL_ENV=docker bundle exec jekyll serve --config _config.yml,_config.docker.yml --livereload --force_polling
     environment:
       # Passed through only when the host sets it; an empty token is rejected.
       JEKYLL_GITHUB_TOKEN:
