@@ -96,7 +96,7 @@ printf """
 
 install shellcheck shellcheck shellcheck koalaman.shellcheck
 
-# The commit environment-setup pins in facioquo/agentics.
+# The actionlint commit to build.
 install_actionlint 011a6d15e749bb3f2d771eed9c7aa0e7e3e10ee7
 
 if ((missing > 0)); then
