@@ -47,7 +47,7 @@ For new features, submit a Feature Issue.
 
 ## Development Environment (Quick Setup)
 
-- Recommended tools: Git, Python 3.8+, Docker (optional), and Visual Studio Code (see `.vscode/extensions.json` for recommended extensions).
+- Recommended tools: Git, Python 3.9+, Docker (optional), and Visual Studio Code (see `.vscode/extensions.json` for recommended extensions).
 - This project supports [VS Code Dev Containers](https://code.visualstudio.com/docs/remote/containers) for a consistent development environment. Open the project in VS Code and select "Reopen in Container" (requires the Dev Containers extension).
 - Local installs are plain `pip + venv`; no Poetry/Conda/Hatch required.
 - Run the `Setup: Developer tools` VS Code task, or `bash scripts/setup-tools.sh`, to install ShellCheck and actionlint (which needs Go). The dev container runs it for you.
