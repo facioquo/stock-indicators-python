@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64", "setuptools_scm>=8"]
+requires = ["setuptools>=77.0.3", "setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ authors = [{name = "Dave Skender"}]
 maintainers = [{name="Dong-Geon Lee"}]
 description = "Stock Indicators for Python.  Send in historical price quotes and get back desired technical indicators such as Stochastic RSI, Average True Range, Parabolic SAR, etc.  Nothing more."
 readme = "README.md"
-license = {text = "Apache 2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 classifiers = [
     'Intended Audience :: Developers',
     'Topic :: Office/Business :: Financial',
@@ -19,7 +20,6 @@ classifiers = [
     'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
     'Programming Language :: Python :: 3.12',
-    'License :: OSI Approved :: Apache Software License',
     'Operating System :: OS Independent',
     'Operating System :: POSIX',
     'Operating System :: Unix',
